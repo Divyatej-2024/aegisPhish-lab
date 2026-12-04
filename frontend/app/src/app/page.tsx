@@ -20,7 +20,10 @@ export default function HomePage() {
               <Link href="/login">
                 <Button variant="primary">Sign In</Button>
               </Link>
-              <Link href="/scenario-studio">\n                <Button variant="outline">Try Scenario Studio</Button>\n              </Link>\n              <Link href="/register">
+              <Link href="/scenario-studio">
+                <Button variant="outline">Try Scenario Studio</Button>
+              </Link>
+              <Link href="/register">
                 <Button variant="outline">Get Started</Button>
               </Link>
             </div>

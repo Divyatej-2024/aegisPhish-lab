@@ -23,6 +23,9 @@ export default function HomePage() {
               <Link href="/scenario-studio">
                 <Button variant="outline">Try Scenario Studio</Button>
               </Link>
+              <Link href="/browser-investigation">
+                <Button variant="outline">Browser Investigation Room</Button>
+              </Link>
               <Link href="/register">
                 <Button variant="outline">Get Started</Button>
               </Link>

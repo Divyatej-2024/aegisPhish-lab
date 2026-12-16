@@ -15,28 +15,46 @@ jobs:
         uses: actions/setup-go@v4
         with:
           go-version: '1.23'
+          cache-dependency-path: backend/go.sum
       - name: Install Go dependencies
         run: |
           cd backend
-          go mod download
+          go mod download all
       - name: Run backend tests
         run: |
           cd backend
-          go test ./...
+          go test -mod=readonly ./...
+      - name: Preserve generated Go module checksums
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-module-checksums
+          path: |
+            backend/go.mod
+            backend/go.sum
+          if-no-files-found: warn
 
   frontend:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.34.9
       - name: Set up Node
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@v4
         with:
           node-version: '20'
       - name: Install dependencies
         run: |
-          cd frontend/app
-          npm ci
+          pnpm install --frozen-lockfile
       - name: Build frontend
         run: |
-          cd frontend/app
-          npm run build
+          pnpm --filter @aegisphish-lab/frontend build
+      - name: Preserve generated workspace lockfile
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-lockfile
+          path: pnpm-lock.yaml
+          if-no-files-found: warn

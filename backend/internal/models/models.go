@@ -93,7 +93,7 @@ type Campaign struct {
 	ScheduledAt    *time.Time       `json:"scheduled_at"`
 	StartedAt      *time.Time       `json:"started_at"`
 	EndedAt        *time.Time       `json:"ended_at"`
-	Settings       datatypes.JSONType `gorm:"type:jsonb" json:"settings"`
+	Settings       datatypes.JSONType[map[string]any] `gorm:"type:jsonb" json:"settings"`
 	CreatedAt      time.Time        `gorm:"autoCreateTime" json:"created_at"`
 	UpdatedAt      time.Time        `gorm:"autoUpdateTime" json:"updated_at"`
 
@@ -167,7 +167,7 @@ type TrackingEvent struct {
 	EventType        string    `gorm:"type:varchar(50);index" json:"event_type"` // open, click, submit
 	IPAddress        string    `gorm:"type:varchar(45)" json:"ip_address"`
 	UserAgent        string    `gorm:"type:text" json:"user_agent"`
-	DeviceInfo       datatypes.JSONType `gorm:"type:jsonb" json:"device_info"`
+	DeviceInfo       datatypes.JSONType[map[string]any] `gorm:"type:jsonb" json:"device_info"`
 	Timestamp        time.Time `gorm:"autoCreateTime;index" json:"timestamp"`
 
 	// Relations

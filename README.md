@@ -2,7 +2,7 @@
 
 **Human Attack Surface Training Platform**
 
-Aegis Phish Lab is a production-grade cybersecurity awareness SaaS monorepo for local development and cloud deployment.
+Aegis Phish Lab is an educational cybersecurity awareness portfolio project for fictional scenarios and local development. It is not a production-ready campaign or participant tracking system.
 
 ## Monorepo Structure
 
@@ -58,8 +58,8 @@ aegis-phish-lab/
 - JWT tokens with bcrypt password hashing
 - Protected API routes and RBAC roles
 - Organization and department management
-- Campaign creation, scheduling, updating, and deletion
-- Tracking of opens, clicks, IP address, user agent, and timestamps
+- Fictional awareness exercises and dashboard previews
+- Real campaign and tracking HTTP endpoints are deliberately disabled; no participant IP, user-agent or device data should be collected.
 - Admin dashboards and campaign statistics
 - Secure CORS and headers
 - Rate limiting and input validation
@@ -99,6 +99,8 @@ docker-compose up -d
 
 ## Backend API Endpoints
 
+Campaign and tracking paths below are legacy interfaces deliberately blocked with HTTP 403 in the educational lab. Do not connect real recipients or production participant data. Other backend features are development scaffolding and require independent security review before external exposure.
+
 - `POST /api/auth/register`
 - `POST /api/auth/login`
 - `POST /api/auth/logout`
@@ -135,4 +137,4 @@ docker-compose up -d
 
 ## Notes
 
-This repository is designed for scalable SaaS development with environment-driven configuration, modular code structure, and secure production defaults.
+Use only synthetic data in an isolated development environment. The legacy backend is not approved for production or real campaigns; automatic external deployments are disabled. CI validates the build and the HTTP campaign/tracking policy.

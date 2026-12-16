@@ -1,10 +1,17 @@
 package routes
 
 import (
+	"net/http"
 	"github.com/aegisPhish/backend/internal/handlers"
 	"github.com/aegisPhish/backend/internal/middleware"
 	"github.com/gin-gonic/gin"
 )
+
+// The portfolio lab is not a real campaign platform. Block every campaign
+// and tracking endpoint before it can read or mutate participant data.
+func labOnly(c *gin.Context) {
+	c.AbortWithStatusJSON(http.StatusForbidden, gin.H{"message": "Real campaign and tracking endpoints are disabled in this educational lab"})
+}
 
 func SetupRoutes(
 	router *gin.Engine,
@@ -49,7 +56,7 @@ func SetupRoutes(
 		userGroup.DELETE("/:id", middleware.RoleMiddleware("super_admin", "organization_admin"), userHandler.DeleteUser)
 	}
 
-	campaignGroup := apiGroup.Group("/campaigns")
+	campaignGroup := router.Group("/api/campaigns", labOnly)
 	{
 		campaignGroup.POST("", campaignHandler.CreateCampaign)
 		campaignGroup.GET("", campaignHandler.ListCampaigns)
@@ -59,7 +66,7 @@ func SetupRoutes(
 		campaignGroup.GET("/:id/stats", campaignHandler.GetCampaignStats)
 	}
 
-	trackingGroup := apiGroup.Group("/tracking")
+	trackingGroup := router.Group("/api/tracking", labOnly)
 	{
 		trackingGroup.POST("", trackingHandler.TrackEvent)
 	}

@@ -3,6 +3,7 @@ package services
 import (
     "github.com/aegisPhish/backend/internal/models"
     "github.com/aegisPhish/backend/internal/repositories"
+    "gorm.io/datatypes"
 )
 
 type TrackingService struct {
@@ -18,8 +19,8 @@ type TrackEventRequest struct {
     CampaignTargetID string                 `json:"campaign_target_id" binding:"required,uuid"`
     UserID           string                 `json:"user_id" binding:"required,uuid"`
     EventType        string                 `json:"event_type" binding:"required,oneof=open click submit"`
-    IPAddress        string                 `json:"ip_address" binding:"required,ip"`
-    UserAgent        string                 `json:"user_agent" binding:"required"`
+    IPAddress        string                 `json:"ip_address,omitempty"`
+    UserAgent        string                 `json:"user_agent,omitempty"`
     DeviceInfo       map[string]interface{} `json:"device_info"`
 }
 
@@ -29,9 +30,9 @@ func (s *TrackingService) TrackEvent(req *TrackEventRequest) (*models.TrackingEv
         CampaignTargetID: req.CampaignTargetID,
         UserID:           req.UserID,
         EventType:        req.EventType,
-        IPAddress:        req.IPAddress,
-        UserAgent:        req.UserAgent,
-        DeviceInfo:       req.DeviceInfo,
+        IPAddress:        "0.0.0.0", // Do not record participant IP addresses.
+        UserAgent:        "training", // No user-agent data retained.
+        DeviceInfo:       datatypes.NewJSONType(map[string]any{}), // No device fingerprint data retained.
     }
     if err := s.trackingRepo.Create(event); err != nil {
         return nil, err

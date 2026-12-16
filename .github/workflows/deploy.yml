@@ -1,31 +1,13 @@
-name: Deploy to Vercel (Frontend) and Render (Backend)
+name: External deployment (manual review required)
 
 on:
-  push:
-    branches: [main, production]
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
-  deploy-frontend:
+  educational-scope:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      
-      - name: Deploy to Vercel
-        uses: vercel/action@v4
-        with:
-          vercel-token: ${{ secrets.VERCEL_TOKEN }}
-          vercel-org-id: ${{ secrets.VERCEL_ORG_ID }}
-          vercel-project-id: ${{ secrets.VERCEL_PROJECT_ID }}
-
-  deploy-backend:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      
-      - name: Deploy to Render
-        uses: render-org/render-action@v0
-        with:
-          service-id: ${{ secrets.RENDER_SERVICE_ID }}
-          api-token: ${{ secrets.RENDER_API_TOKEN }}
+      - run: echo "Automatic external deployment is disabled. Use the isolated fictional training preview only."

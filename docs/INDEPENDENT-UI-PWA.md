@@ -16,7 +16,7 @@ The service worker caches only same-origin navigation shell pages and static Nex
 1. Run the frontend production build, type check and Vitest suite.
 2. Verify install prompts and standalone behavior on Android Chrome and iOS Safari.
 3. Verify responsive layouts at narrow mobile, tablet and desktop widths.
-4. Review Supabase RLS policies: current security advisor reports anonymous-role access on training-progress read, update and delete policies. Replace with authenticated-user-only policies after checking the current learner-session model; do not remove existing rows.
+4. Review the anonymous learner-session model. The inspected policies target the authenticated role and constrain reads, updates and deletes with auth.uid() = user_id; the Supabase advisor warning is raised because anonymous sign-in is enabled, not because the inspected policies grant the anon database role unrestricted access. Decide whether anonymous learner creation is acceptable for this release.
 5. Enable leaked-password protection if password-based accounts are enabled.
 6. Confirm the Vercel SSO protection configuration before calling the public production URL publicly accessible.
 

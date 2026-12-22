@@ -4,6 +4,7 @@ import '../styles/globals.css';
 import '../training/training.css';
 import '../styles/aegis-identity.css';
 import '../styles/aegis-home.css';
+import '../styles/aegis-learning.css';
 import { QueryProvider } from './query-provider';
 import { PwaRegistration } from './pwa-registration';
 

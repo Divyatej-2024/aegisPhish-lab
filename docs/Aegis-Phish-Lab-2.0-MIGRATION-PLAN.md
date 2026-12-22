@@ -1,8 +1,8 @@
 # Aegis Phish Lab 2.0 — Clean Migration Plan
 
 **Status:** Planning baseline; no production data changed.
-**Target branch:** `aegis-v2/clean-foundation`
-**Base:** current `master` commit `7878c00fca2ea551c3a49127e3e7c92288114b27`
+**Target branch:** `aegis-v2/learning-first-ui`
+**Base:** current `master` commit `38b4da8a7f7d55b370602c73f3a444bc775c3e05`
 
 ## Decision record
 
@@ -18,7 +18,7 @@
 - Target baseline commit: `7878c00fca2ea551c3a49127e3e7c92288114b27`.
 - Vercel target project: `aegis-phish-lab-kc5r`; current recorded production deployment is READY at commit `7878c00fca2ea551c3a49127e3e7c92288114b27`.
 - EnPhiSim archive repository: `Divyatej-2024/EnPhiSim`.
-- EnPhiSim Supabase project: `faddmostyncfcbkmxhmq`, currently ACTIVE_HEALTHY. It is not the target database.
+- Supabase project currently named `EnPhiSim`: `faddmostyncfcbkmxhmq`, currently ACTIVE_HEALTHY; this is the approved database to retain and rename at the display-name level only.
 - The existing Aegis repo is a pnpm monorepo containing Next.js and Go packages. Its README explicitly says the legacy campaign/tracking interfaces are disabled and the backend is not approved for production.
 
 ## Migration rules

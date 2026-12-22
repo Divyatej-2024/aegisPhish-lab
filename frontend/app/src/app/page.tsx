@@ -15,7 +15,7 @@ export default function HomePage() {
       <div className="aegis-home-inner mx-auto max-w-7xl px-5 py-8 sm:px-8 sm:py-12">
         <nav className="aegis-home-nav flex items-center justify-between gap-4">
           <Link href="/" className="aegis-wordmark"><span className="aegis-symbol">A</span><span>AEGIS <i>PHISH LAB</i></span></Link>
-          <div className="flex items-center gap-5"><Link href="/training">Academy</Link><Link href="/curriculum">Curriculum</Link><Link href="/ctf">CTF</Link><Link href="/login">Learner sign in</Link></div>
+          <div className="flex flex-wrap items-center gap-5"><Link href="/training">Academy</Link><Link href="/curriculum">Curriculum</Link><Link href="/ctf">CTF</Link><Link href="/login">Learner sign in</Link><Link href="/legal">Legal & Security</Link></div>
         </nav>
         <section className="aegis-hero grid gap-12 py-16 lg:grid-cols-[1.1fr_.9fr] lg:items-center lg:py-24">
           <div className="space-y-7">
@@ -38,7 +38,7 @@ export default function HomePage() {
           <div className="aegis-section-heading"><p className="aegis-kicker">A METHOD, NOT A GUESS</p><h2>Build your response instinct.</h2></div>
           <div className="grid gap-4 md:grid-cols-3">{paths.map(path=><article className="aegis-path-card" key={path.number}><span>{path.number}</span><h3>{path.title}</h3><p>{path.detail}</p></article>)}</div>
         </section>
-        <footer className="aegis-home-footer"><span>AEGIS PHISH LAB</span><span>Fictional scenarios. Defensive skills. Safer decisions.</span></footer>
+        <footer className="aegis-home-footer"><span>AEGIS PHISH LAB</span><span>Fictional scenarios. Defensive skills. Safer decisions.</span><nav aria-label="Legal information" className="flex flex-wrap gap-4"><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link><Link href="/copyright">Copyright</Link><Link href="/acceptable-use">Acceptable use</Link><Link href="/security">Security</Link></nav></footer>
       </div>
     </main>
   );

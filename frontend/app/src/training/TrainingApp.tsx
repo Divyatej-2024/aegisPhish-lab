@@ -206,7 +206,7 @@ export default function TrainingApp() {
 
           {view === 'library' && <LearningHub answers={answers} onOpen={openLesson} />}
 
-          {view === 'assistant' && <section className="training-card"><div className="eyebrow">Defensive learning support</div><h1>Your security coach</h1><p className="subtle">Ask about the current learning catalogue. Guidance is reviewed and educational; do not enter real incident data or credentials.</p><Coach answers={answers} /></section>}
+          {view === 'assistant' && <section className="training-card"><div className="eyebrow">Defensive learning support</div><h1>Your security coach</h1><p className="subtle">Ask about the current learning catalogue. Guidance is reviewed and educational; do not enter real incident data or credentials.</p><Coach lesson={null} answers={answers} /></section>}
         </div>
       </main>
       <footer className="training-footer">Fictional educational simulations only · No real messages sent · No recipient tracking · No credential collection</footer>

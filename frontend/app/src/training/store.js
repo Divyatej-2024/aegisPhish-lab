@@ -2,8 +2,8 @@ import { COURSE_VERSION, lessons } from './lessons';
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
 const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY?.trim();
-const localKey = 'aegis.training.v1.local';
-const authKey = 'aegis.training.v1.auth';
+const localKey = 'enphisim.training.v1.local';
+const authKey = 'enphisim.training.v1.auth';
 
 function validUrl(value) {
   try { const parsed = new URL(value); return parsed.protocol === 'https:' && !parsed.username && !parsed.password; }

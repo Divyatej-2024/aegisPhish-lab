@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import '../styles/globals.css';
 import '../training/training.css';
 import '../styles/aegis-identity.css';
+import '../styles/aegis-home.css';
 import { QueryProvider } from './query-provider';
 import { PwaRegistration } from './pwa-registration';
 

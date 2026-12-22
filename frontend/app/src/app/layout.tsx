@@ -5,11 +5,12 @@ import '../training/training.css';
 import '../styles/aegis-identity.css';
 import '../styles/aegis-home.css';
 import '../styles/aegis-learning.css';
+import '../styles/aegis-legal.css';
 import { QueryProvider } from './query-provider';
 import { PwaRegistration } from './pwa-registration';
 
 export const metadata: Metadata = {
-  title: 'Aegis Phish Lab',
+  title: { default: 'Aegis Phish Lab', template: '%s | Aegis Phish Lab' },
   description: 'A defensive cybersecurity learning academy built around fictional scenarios.',
   applicationName: 'Aegis Phish Lab',
   manifest: '/manifest.webmanifest',

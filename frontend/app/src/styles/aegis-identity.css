@@ -28,3 +28,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .aegis-training .scenario-console{background:#fbfaff;border-color:#ded8ed}
 @media(max-width:800px){.aegis-training .training-header{position:static;display:block}.aegis-training .training-header nav{justify-content:flex-start;margin-top:12px;gap:8px}.aegis-training .storage-status{white-space:normal}.aegis-training .training-layout{padding-top:18px}}
 @media(max-width:480px){.aegis-training .brand-mark{width:36px;height:36px}.aegis-training .training-header nav{display:flex;flex-wrap:wrap}.aegis-training .nav-button{padding:7px 5px;font-size:12px}}
+
+/* Shared learner and account surfaces */
+.min-h-screen.bg-background.text-white{background:var(--aegis-paper)!important;color:var(--aegis-ink)!important}
+.min-h-screen.bg-background.text-white .bg-slate-950\/80,.min-h-screen.bg-background.text-white .bg-slate-950\/70{background:#fff!important;border-color:#e5e1eb!important;box-shadow:0 16px 44px #27203a0c}
+.min-h-screen.bg-background.text-white .text-white{color:#171526!important}
+.min-h-screen.bg-background.text-white .text-slate-300,.min-h-screen.bg-background.text-white .text-slate-400,.min-h-screen.bg-background.text-white .text-muted-foreground{color:#68677a!important}
+.min-h-screen.bg-background.text-white .text-sky-300,.min-h-screen.bg-background.text-white .text-emerald-300{color:#6654d9!important}
+.min-h-screen.bg-background.text-white .border-white\/10{border-color:#e5e1eb!important}
+.min-h-screen.bg-background.text-white .bg-sky-400\/5{background:#f0edff!important}
+.min-h-screen.bg-background.text-white input,.min-h-screen.bg-background.text-white textarea,.min-h-screen.bg-background.text-white select{background:#fff!important;color:#171526!important;border-color:#d7d1e5!important}
+.min-h-screen.bg-background.text-white button{border-radius:9px}

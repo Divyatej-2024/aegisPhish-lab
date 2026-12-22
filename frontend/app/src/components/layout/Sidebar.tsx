@@ -3,11 +3,12 @@
 import Link from 'next/link';
 
 interface SidebarProps {
-  active?: 'dashboard' | 'campaigns' | 'users';
+  active?: 'dashboard' | 'training' | 'campaigns' | 'users';
 }
 
 const navItems = [
   { href: '/dashboard', label: 'Dashboard' },
+  { href: '/training', label: 'Training' },
 ] as const;
 
 export function Sidebar({ active }: SidebarProps) {

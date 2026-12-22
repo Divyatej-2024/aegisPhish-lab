@@ -22,13 +22,14 @@ export default function HomePage() {
           <div className="space-y-7">
             <p className="text-sm font-medium uppercase tracking-[0.22em] text-emerald-300">Cybersecurity learning, built around safe practice</p>
             <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} className="text-5xl font-semibold tracking-tight text-white sm:text-6xl">
-              Learn to recognise phishing. Practise how to respond.
+              Learn to recognise threats. Practise how to respond.
             </motion.h1>
             <p className="max-w-2xl text-lg leading-8 text-slate-300">
               Explore fictional investigations, examine the warning signs and make defensive decisions in a controlled learning environment.
             </p>
             <div className="flex flex-wrap gap-4">
-              <Link href="/register"><Button variant="primary">Start learning</Button></Link>
+              <Link href="/training"><Button variant="primary">Explore 126 lessons</Button></Link>
+              <Link href="/register"><Button variant="outline">Create account</Button></Link>
               <Link href="/login"><Button variant="outline">Sign in</Button></Link>
             </div>
             <p className="text-xs text-slate-500">Educational simulations only. No real messages are sent, no recipients are tracked and no credentials are collected.</p>

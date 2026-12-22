@@ -24,15 +24,15 @@ export default function DashboardPage() {
           <section className="rounded-3xl border border-sky-400/20 bg-sky-400/5 p-6">
             <h2 className="text-lg font-semibold text-white">Progress synchronisation is not connected yet</h2>
             <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-300">
-              This dashboard is being rebuilt for individual learning. It does not display campaign activity, email opens, link clicks or credential submissions. Your saved lesson progress will appear here once learner accounts and progress storage are implemented and tested.
+              This dashboard is being rebuilt for individual learning. It does not display campaign activity, email opens, link clicks or credential submissions. Use the training academy for fictional case investigations, device-only progress or optional private Supabase progress storage.
             </p>
-            <Link href="/" className="mt-5 inline-flex text-sm font-medium text-sky-300 hover:text-sky-200">Explore the learning platform →</Link>
+            <Link href="/training" className="mt-5 inline-flex text-sm font-medium text-sky-300 hover:text-sky-200">Open the 126-lesson training academy →</Link>
           </section>
 
           <section>
             <div className="mb-4">
               <h2 className="text-xl font-semibold">Learning paths</h2>
-              <p className="mt-1 text-sm text-muted-foreground">Core defensive skills planned for the first release.</p>
+              <p className="mt-1 text-sm text-muted-foreground">Core defensive skills available in the guided learning catalogue.</p>
             </div>
             <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
               {learningAreas.map((area) => (

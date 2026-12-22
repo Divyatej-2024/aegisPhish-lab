@@ -48,6 +48,12 @@ jobs:
       - name: Install dependencies
         run: |
           pnpm install --frozen-lockfile
+      - name: Validate defensive training catalogue
+        run: |
+          pnpm --filter @aegisphish-lab/frontend test
+      - name: Type-check frontend
+        run: |
+          pnpm --filter @aegisphish-lab/frontend type-check
       - name: Build frontend
         run: |
           pnpm --filter @aegisphish-lab/frontend build

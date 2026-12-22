@@ -1,7 +1,7 @@
 import React,{useEffect,useRef,useState} from 'react';
 import { topics, coachReply, localIntent, modelAvailability, createCoachModel, classifyWithModel } from './coach';
 
-export default function Coach({lesson,stage=0,revealed=false,answers={},embedded=false}){
+export default function Coach({lesson=null,stage=0,revealed=false,answers={},embedded=false}){
   const [open,setOpen]=useState(!embedded);
   const [question,setQuestion]=useState('');
   const [messages,setMessages]=useState([]);

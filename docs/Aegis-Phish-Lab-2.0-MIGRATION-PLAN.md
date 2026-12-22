@@ -1,14 +1,14 @@
 # Aegis Phish Lab 2.0 — Clean Migration Plan
 
 **Status:** Planning baseline; no production data changed.
-**Target branch:** `aegis-v2/clean-foundation`
-**Base:** current `master` commit `7878c00fca2ea551c3a49127e3e7c92288114b27`
+**Target branch:** `aegis-v2/learning-first-ui`
+**Base:** current `master` commit `38b4da8a7f7d55b370602c73f3a444bc775c3e05`
 
 ## Decision record
 
 - Product direction: combined public learning platform now, with a possible commercial awareness product later.
-- Learner data: a new, separate Supabase project/database.
-- Existing EnPhiSim repository, Supabase project and Vercel project remain unchanged recovery/archive sources.
+- Learner data: retain the existing EnPhiSim Supabase database and its learner progress records; rename the Supabase project display name to `Aegis Phish Lab` only. Do not create a replacement database as part of this change.
+- Existing EnPhiSim repository and Vercel project remain unchanged archive/recovery sources. The Supabase project reference and database host must remain unchanged.
 - Existing Aegis repository and Vercel project are the target codebase and preview host.
 - No destructive reset, production deployment, database migration, or secret rotation is authorised by this plan.
 
@@ -18,14 +18,14 @@
 - Target baseline commit: `7878c00fca2ea551c3a49127e3e7c92288114b27`.
 - Vercel target project: `aegis-phish-lab-kc5r`; current recorded production deployment is READY at commit `7878c00fca2ea551c3a49127e3e7c92288114b27`.
 - EnPhiSim archive repository: `Divyatej-2024/EnPhiSim`.
-- EnPhiSim Supabase project: `faddmostyncfcbkmxhmq`, currently ACTIVE_HEALTHY. It is not the target database.
+- Supabase project currently named `EnPhiSim`: `faddmostyncfcbkmxhmq`, currently ACTIVE_HEALTHY; this is the approved database to retain and rename at the display-name level only.
 - The existing Aegis repo is a pnpm monorepo containing Next.js and Go packages. Its README explicitly says the legacy campaign/tracking interfaces are disabled and the backend is not approved for production.
 
 ## Migration rules
 
-1. Preserve EnPhiSim history, production hosting and database. Do not rename, archive, delete or reset them during this migration.
+1. Preserve EnPhiSim repository history, production hosting, Supabase project reference, database schema and all learner records. A name-only Supabase project rename to `Aegis Phish Lab` is approved; do not reset, migrate, archive or delete the database.
 2. Keep all new work on feature branches and require pull-request review before merging to `master`.
-3. Create a new Supabase project in the user's explicitly selected organisation. Do not reuse the EnPhiSim project.
+3. Reuse the existing Supabase project `faddmostyncfcbkmxhmq`; change only its display name after using an authorized Supabase project-management action or the Supabase Dashboard. Verify the project reference, API URL, database host and existing rows remain unchanged.
 4. Keep new database schema minimal: learner identity/profile reference, course/module/lesson catalogue references, progress state, assessment attempts and timestamps. Avoid collecting IP addresses, device fingerprints, real message content, contacts, or organisation employee data.
 5. Use Supabase Auth and row-level ownership checks. Never expose service-role credentials to the browser.
 6. Use fictional organisations, domains, identities, messages and telemetry in all learning scenarios.
@@ -58,14 +58,14 @@
 
 **Gate:** no live sending/tracking or credential collection; content review passes.
 
-### Phase 3 — New database
-- Confirm Supabase organisation and project creation cost.
-- Create a new project in a UK/EU region selected for the intended audience and data residency requirements.
-- Apply version-controlled migrations only after the project is ACTIVE_HEALTHY.
-- Add RLS policies and test user A cannot read or modify user B's records.
-- Seed only synthetic catalogue data.
+### Phase 3 — Existing database continuity and hardening
+- Rename the Supabase project display name to `Aegis Phish Lab` only; preserve project reference `faddmostyncfcbkmxhmq` and region `eu-west-2`.
+- Confirm the existing `enphisim_training_progress` table and its learner records remain intact.
+- Review and correct the anonymous-role RLS policy warning; test that authenticated user A cannot read or modify user B's records.
+- Enable leaked-password protection after confirming the intended Auth configuration.
+- Introduce new Aegis schema only through reviewed, additive migrations; do not drop or repurpose legacy progress columns.
 
-**Gate:** migrations replay cleanly; RLS tests pass; no connection to legacy EnPhiSim tables.
+**Gate:** project identity and learner rows verified after rename; RLS isolation tests pass; no destructive schema changes.
 
 ### Phase 4 — Preview and validation
 - Configure only the minimum environment variables on Vercel Preview.
@@ -90,13 +90,12 @@
 ## Rollback
 
 - Code: revert the Aegis release commit or promote the last known-good Aegis deployment.
-- Database: restore from the new project's tested backup/PITR process; never use EnPhiSim as a rollback database.
+- Database: use the existing project's backup/PITR capabilities before any schema change; retain the current project reference as the recovery anchor.
 - Data: use additive, versioned migrations; avoid destructive schema changes until tested on a disposable environment.
-- EnPhiSim remains independent and unchanged throughout.
+- The EnPhiSim Git repository and Vercel project remain intact; the Supabase display name may be reverted without changing its project reference.
 
 ## Outstanding decisions
 
-- Select the Supabase organisation for the new project.
-- Confirm project name (suggested: `aegis-phish-lab-2`) and region (suggested: `eu-west-2`, subject to user approval and cost/residency review).
+- Complete the name-only Supabase rename through an authorized project-management route; the currently connected Supabase actions do not expose a rename operation.
 - Confirm the first-release audience and privacy notice owner.
 - Confirm whether the public site will allow anonymous learning without account creation.

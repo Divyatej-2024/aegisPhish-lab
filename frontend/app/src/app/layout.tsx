@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import '../styles/globals.css';
 import '../training/training.css';
@@ -12,10 +12,11 @@ export const metadata: Metadata = {
   description: 'A defensive cybersecurity learning academy built around fictional scenarios.',
   applicationName: 'Aegis Phish Lab',
   manifest: '/manifest.webmanifest',
-  themeColor: '#6654d9',
   appleWebApp: { capable: true, statusBarStyle: 'default', title: 'Aegis Lab' },
   icons: { icon: '/aegis-icon.svg', apple: '/aegis-icon.svg' },
 };
+
+export const viewport: Viewport = { themeColor: '#6654d9' };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (

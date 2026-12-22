@@ -1,0 +1,43 @@
+'use client';
+import { useMemo, useState } from 'react';
+type Challenge = { id:string; domain:string; title:string; level:string; prompt:string; hint:string; answer:string; explanation:string };
+const challenges: Challenge[] = [
+{id:'CRYPTO-01',domain:'Cryptography',title:'Encoding is not encryption',level:'Foundation',prompt:'A learner sees a Base64-encoded string in a training worksheet. Is Base64 a form of encryption or an encoding format? Answer with the correct concept.',hint:'Base64 is a reversible representation, not a confidentiality control.',answer:'encoding',explanation:'Encoding changes representation. It does not provide secrecy, integrity or authentication.'},
+{id:'CRYPTO-02',domain:'Cryptography',title:'Hashing purpose',level:'Beginner',prompt:'A system stores a password verifier using a purpose-built password hashing function with a unique salt. Which security property is the primary goal?',hint:'Think one-way verification rather than recovering the original password.',answer:'password verification',explanation:'Password hashing supports verification without storing plaintext passwords. Production systems should use a modern password-hashing scheme and appropriate parameters.'},
+{id:'CRYPTO-03',domain:'Cryptography',title:'Integrity check',level:'Beginner',prompt:'A downloaded training file has a published SHA-256 digest. What does matching the digest primarily help verify?',hint:'It is about detecting changes to the file.',answer:'integrity',explanation:'A cryptographic hash can help detect accidental or malicious modification when the reference digest is trusted. A hash alone does not prove who published the file.'},
+{id:'CRYPTO-04',domain:'Cryptography',title:'Public-key roles',level:'Intermediate',prompt:'In a standard digital-signature design, which key does the signer use to create a signature?',hint:'The matching public key is used by others to verify.',answer:'private key',explanation:'A signer creates a digital signature with their private key; verifiers use the corresponding public key.'},
+{id:'CRYPTO-05',domain:'Cryptography',title:'TLS purpose',level:'Intermediate',prompt:'Name the protocol family commonly used to protect web traffic in transit between a browser and a website.',hint:'The familiar web address prefix is HTTPS.',answer:'tls',explanation:'TLS provides transport protection, including encryption and integrity, and supports server authentication through certificates.'},
+{id:'NET-01',domain:'Networking',title:'Name resolution',level:'Foundation',prompt:'Which service translates human-readable hostnames into IP addresses?',hint:'Three letters; often queried before a connection.',answer:'dns',explanation:'DNS provides distributed name resolution. Defenders monitor unexpected DNS patterns and protect resolver configuration.'},
+{id:'NET-02',domain:'Networking',title:'Transport choice',level:'Beginner',prompt:'Which transport protocol provides an ordered, reliable byte stream?',hint:'Compare TCP with UDP.',answer:'tcp',explanation:'TCP provides reliable, ordered delivery. UDP is connectionless and does not provide the same delivery guarantees.'},
+{id:'SOC-01',domain:'Security Operations',title:'Alert prioritisation',level:'Intermediate',prompt:'A synthetic alert shows repeated failed logins followed by a successful login from an unfamiliar location. What should an analyst do first?',hint:'Preserve evidence and follow the identity incident playbook.',answer:'triage',explanation:'Triage the alert, validate context using approved telemetry, assess account risk and follow the documented escalation process.'},
+{id:'IR-01',domain:'Incident Response',title:'Evidence handling',level:'Intermediate',prompt:'Before analysing a supplied forensic image, what should be recorded to support evidence integrity?',hint:'Think documented possession and handling.',answer:'chain of custody',explanation:'A chain-of-custody record documents collection, access, transfer and handling. Follow approved evidence procedures.'},
+{id:'IAM-01',domain:'Identity',title:'Least privilege',level:'Foundation',prompt:'A learner account has administrator rights despite needing only read access. Which principle is being violated?',hint:'Grant only what is needed.',answer:'least privilege',explanation:'Least privilege limits permissions to the minimum required for the task and duration.'},
+{id:'WEB-01',domain:'Application Security',title:'Input validation',level:'Beginner',prompt:'An application accepts a date field. Which defensive design is preferable: trust client-side validation alone, or validate type/range on the server as well?',hint:'Client-side checks can be bypassed.',answer:'server-side validation',explanation:'The server must validate all untrusted input. Client-side validation improves usability but is not a security boundary.'},
+{id:'GRC-01',domain:'Governance',title:'Risk treatment',level:'Advanced',prompt:'A control gap is documented with an owner, likelihood, impact and due date. What formal item should capture the planned response and residual risk?',hint:'A management record for treating identified risk.',answer:'risk treatment plan',explanation:'A risk treatment plan records selected controls, owners, timelines, acceptance decisions and residual risk.'}
+];
+const clean=(s:string)=>s.trim().toLowerCase().replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ');
+export default function CtfLab(){
+ const [answers,setAnswers]=useState<Record<string,string>>({});
+ const [revealed,setRevealed]=useState<Record<string,boolean>>({});
+ const [filter,setFilter]=useState('All');
+ const visible=useMemo(()=>challenges.filter(c=>filter==='All'||c.domain===filter),[filter]);
+ const solved=challenges.filter(c=>revealed[c.id]&&clean(answers[c.id]||'')===clean(c.answer)).length;
+ return <main className="min-h-screen bg-[#f7f5f1] px-5 py-10 text-[#171526] sm:px-8">
+  <div className="mx-auto max-w-5xl">
+   <a href="/training" className="text-sm font-semibold text-violet-700">← Back to Academy</a>
+   <p className="mt-8 text-xs font-bold uppercase tracking-[.2em] text-violet-700">Aegis Cyber Range / CTF</p>
+   <h1 className="mt-2 text-4xl font-bold tracking-tight">Capture the Flag — defensive puzzles</h1>
+   <p className="mt-3 max-w-3xl text-slate-600">Solve offline, synthetic challenges across cryptography, networking, identity, application security, incident response and governance. No live targets, payload execution or external connections.</p>
+   <div className="mt-6 rounded-xl border border-violet-200 bg-white p-4 text-sm"><strong>{solved} / {challenges.length} solved</strong><p className="mt-1 text-slate-500">Enter the concept or short answer. Hints and explanations are available for every task.</p></div>
+   <div className="mt-6 flex flex-wrap gap-2">{['All',...Array.from(new Set(challenges.map(c=>c.domain)))].map(d=><button key={d} onClick={()=>setFilter(d)} className={`rounded-full border px-3 py-2 text-sm ${filter===d?'border-violet-700 bg-violet-700 text-white':'border-slate-300 bg-white'}`}>{d}</button>)}</div>
+   <div className="mt-6 grid gap-4">{visible.map(c=>{const correct=clean(answers[c.id]||'')===clean(c.answer);return <article key={c.id} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+    <div className="flex flex-wrap items-center justify-between gap-2"><span className="text-xs font-bold tracking-wider text-violet-700">{c.id} · {c.domain}</span><span className="text-xs text-slate-500">{c.level}</span></div>
+    <h2 className="mt-2 text-xl font-semibold">{c.title}</h2><p className="mt-3 leading-7 text-slate-700">{c.prompt}</p>
+    <label className="mt-4 block text-sm font-semibold" htmlFor={c.id}>Your answer</label>
+    <div className="mt-2 flex flex-col gap-2 sm:flex-row"><input id={c.id} value={answers[c.id]||''} onChange={e=>setAnswers(a=>({...a,[c.id]:e.target.value}))} className="min-w-0 flex-1 rounded-lg border border-slate-300 px-3 py-2" placeholder="Enter your answer"/><button onClick={()=>setRevealed(r=>({...r,[c.id]:true}))} className="rounded-lg bg-violet-700 px-4 py-2 font-semibold text-white">Check answer</button></div>
+    {revealed[c.id]&&<div className={`mt-3 rounded-lg p-3 text-sm ${correct?'bg-emerald-50 text-emerald-900':'bg-amber-50 text-amber-950'}`}><strong>{correct?'Correct':'Not quite — review the explanation'}</strong><p className="mt-1">{c.explanation}</p><p className="mt-2"><strong>Hint:</strong> {c.hint}</p></div>}
+   </article>})}</div>
+   <p className="mt-8 text-xs leading-6 text-slate-500">Training-only CTF. Flags are not connected to a server or scoring backend yet; progress is held in this page session. Do not submit real credentials, private data, or material from systems you do not own.</p>
+  </div>
+ </main>
+}

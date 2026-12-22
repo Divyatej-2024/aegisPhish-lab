@@ -15,7 +15,7 @@ export default function HomePage() {
       <div className="aegis-home-inner mx-auto max-w-7xl px-5 py-8 sm:px-8 sm:py-12">
         <nav className="aegis-home-nav flex items-center justify-between gap-4">
           <Link href="/" className="aegis-wordmark"><span className="aegis-symbol">A</span><span>AEGIS <i>PHISH LAB</i></span></Link>
-          <div className="flex items-center gap-5"><Link href="/training">Academy</Link><Link href="/login">Learner sign in</Link></div>
+          <div className="flex items-center gap-5"><Link href="/training">Academy</Link><Link href="/curriculum">Curriculum</Link><Link href="/ctf">CTF</Link><Link href="/login">Learner sign in</Link></div>
         </nav>
         <section className="aegis-hero grid gap-12 py-16 lg:grid-cols-[1.1fr_.9fr] lg:items-center lg:py-24">
           <div className="space-y-7">

@@ -1,54 +1,49 @@
 'use client';
 
-import { useQuery } from '@tanstack/react-query';
+import Link from 'next/link';
 import { Sidebar } from '@/components/layout/Sidebar';
-import { StatCard } from '@/components/dashboard/StatCard';
-import { apiService } from '@/lib/api-client';
 
-type Overview = {
-  campaign_count: number;
-  active_campaigns: number;
-  user_count: number;
-  open_events: number;
-  click_events: number;
-  submission_events: number;
-};
+const learningAreas = [
+  { title: 'Message analysis', detail: 'Sender identity, wording, links and context', status: 'Learning path' },
+  { title: 'Web and domain clues', detail: 'Understand spoofed pages, domains and trust signals', status: 'Learning path' },
+  { title: 'Safe response', detail: 'Verify requests, report concerns and protect accounts', status: 'Learning path' },
+];
 
 export default function DashboardPage() {
-  const { data, isLoading, error } = useQuery<Overview>({
-    queryKey: ['dashboard', 'overview'],
-    queryFn: async () => {
-      const response = await apiService.getClient().get('/dashboard/overview');
-      return response.data.data;
-    },
-  });
-
   return (
     <div className="min-h-screen bg-background text-white">
       <div className="grid min-h-screen grid-cols-1 lg:grid-cols-[260px_1fr]">
         <Sidebar active="dashboard" />
         <main className="space-y-8 p-6 lg:p-10">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <h1 className="text-3xl font-semibold">Dashboard</h1>
-              <p className="text-sm text-muted-foreground">Realtime phishing performance and organization metrics.</p>
+          <header>
+            <p className="text-sm font-medium uppercase tracking-[0.18em] text-emerald-300">Learner space</p>
+            <h1 className="mt-2 text-3xl font-semibold">Your learning dashboard</h1>
+            <p className="mt-2 text-sm text-muted-foreground">Explore defensive cybersecurity topics through fictional, self-paced exercises.</p>
+          </header>
+
+          <section className="rounded-3xl border border-sky-400/20 bg-sky-400/5 p-6">
+            <h2 className="text-lg font-semibold text-white">Progress synchronisation is not connected yet</h2>
+            <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-300">
+              This dashboard is being rebuilt for individual learning. It does not display campaign activity, email opens, link clicks or credential submissions. Your saved lesson progress will appear here once learner accounts and progress storage are implemented and tested.
+            </p>
+            <Link href="/" className="mt-5 inline-flex text-sm font-medium text-sky-300 hover:text-sky-200">Explore the learning platform →</Link>
+          </section>
+
+          <section>
+            <div className="mb-4">
+              <h2 className="text-xl font-semibold">Learning paths</h2>
+              <p className="mt-1 text-sm text-muted-foreground">Core defensive skills planned for the first release.</p>
             </div>
-          </div>
-
-          <div className="grid gap-4 md:grid-cols-3">
-            <StatCard title="Campaigns" value={data?.campaign_count ?? 0} description="Total active campaigns" />
-            <StatCard title="Active" value={data?.active_campaigns ?? 0} description="Campaigns running now" />
-            <StatCard title="Users" value={data?.user_count ?? 0} description="Team members enrolled" />
-          </div>
-
-          <div className="grid gap-4 lg:grid-cols-3">
-            <StatCard title="Opens" value={data?.open_events ?? 0} description="Email open events" />
-            <StatCard title="Clicks" value={data?.click_events ?? 0} description="Link click events" />
-            <StatCard title="Submissions" value={data?.submission_events ?? 0} description="Credential submissions" />
-          </div>
-
-          {error && <div className="rounded-3xl border border-rose-500/20 bg-rose-500/5 p-5 text-sm text-rose-200">Unable to load dashboard overview. Please refresh.</div>}
-          {isLoading && <div className="rounded-3xl border border-white/10 bg-slate-950/80 p-5 text-sm text-muted-foreground">Loading analytics...</div>}
+            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+              {learningAreas.map((area) => (
+                <article key={area.title} className="rounded-2xl border border-white/10 bg-slate-950/70 p-6">
+                  <p className="text-xs font-medium uppercase tracking-wider text-sky-300">{area.status}</p>
+                  <h3 className="mt-3 font-semibold text-white">{area.title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-slate-400">{area.detail}</p>
+                </article>
+              ))}
+            </div>
+          </section>
         </main>
       </div>
     </div>

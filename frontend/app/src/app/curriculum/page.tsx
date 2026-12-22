@@ -1,11 +1,5 @@
-import { learningPaths, domainNames } from '@/curriculum/catalog';
-export default function CurriculumPage(){
- return <main className="min-h-screen bg-[#f7f5f1] px-5 py-10 text-[#171526] sm:px-8"><div className="mx-auto max-w-6xl">
- <a href="/training" className="text-sm font-semibold text-violet-700">← Back to Academy</a>
- <p className="mt-8 text-xs font-bold uppercase tracking-[.2em] text-violet-700">Aegis learning architecture</p><h1 className="mt-2 text-4xl font-bold tracking-tight">Cybersecurity: foundation to expert</h1>
- <p className="mt-3 max-w-3xl text-slate-600">A structured map of 15 domains and five learning stages. Each pathway includes outcomes, a guided practical and an assessment. Expert-level work is framed as design, assurance and evidence-led decision-making.</p>
- <div className="mt-6 grid gap-3 sm:grid-cols-3"><div className="rounded-xl border bg-white p-4"><strong className="text-2xl">15</strong><p className="text-sm text-slate-500">Core domains</p></div><div className="rounded-xl border bg-white p-4"><strong className="text-2xl">5</strong><p className="text-sm text-slate-500">Progression levels</p></div><div className="rounded-xl border bg-white p-4"><strong className="text-2xl">{learningPaths.length}</strong><p className="text-sm text-slate-500">Learning pathways</p></div></div>
- <div className="mt-8 space-y-8">{domainNames.map((domain,i)=><section key={domain}><h2 className="mb-3 text-xl font-bold">{String(i+1).padStart(2,'0')}. {domain}</h2><div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">{learningPaths.filter(p=>p.domain===domain).map(p=><article key={p.id} className="rounded-xl border border-slate-200 bg-white p-4"><span className="text-xs font-bold uppercase tracking-wider text-violet-700">{p.level}</span><h3 className="mt-2 font-semibold">{p.title}</h3><ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-slate-600">{p.outcomes.map(o=><li key={o}>{o}</li>)}</ul><p className="mt-3 text-sm"><strong>Practical:</strong> {p.lab}</p><p className="mt-1 text-sm text-slate-500"><strong>Assessment:</strong> {p.assessment}</p></article>)}</div></section>)}</div>
- <div className="mt-10 flex flex-wrap gap-3"><a href="/curriculum/cryptography" className="inline-flex rounded-lg bg-violet-700 px-5 py-3 font-semibold text-white">Start applied cryptography course →</a><a href="/ctf" className="inline-flex rounded-lg border border-violet-300 bg-white px-5 py-3 font-semibold text-violet-800">Open CTF practice →</a></div>
- </div></main>
+import CurriculumExplorer from './CurriculumExplorer';
+
+export default function CurriculumPage() {
+  return <CurriculumExplorer />;
 }

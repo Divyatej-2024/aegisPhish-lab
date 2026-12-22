@@ -125,6 +125,8 @@ export default function TrainingApp() {
           <button className="nav-button" disabled={busy} onClick={() => setView('overview')}>Dashboard</button>
           <button className="nav-button" disabled={busy} onClick={() => setView('library')}>Learning centre</button>
           <button className="nav-button assistant-nav" disabled={busy} onClick={() => setView('assistant')}>Assistant</button>
+          <Link className="nav-button" href="/curriculum">All cyber domains</Link>
+          <Link className="nav-button" href="/ctf">CTF practice</Link>
           <Link className="nav-button" href="/">Home</Link>
           <span className={'storage-status ' + (userId ? 'connected' : '')}><span className="status-dot" />{userId ? 'Private cloud record' : 'Device-only practice'}</span>
         </nav>

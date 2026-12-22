@@ -16,7 +16,7 @@ const domains = [
   ['Governance, privacy and assurance','Policies, controls, audit evidence, privacy, data classification, business continuity','Assess a fictional policy/control gap','Create a risk treatment plan and assurance pack'],
   ['Secure development and DevSecOps','Secure SDLC, code review, dependency hygiene, CI security, secrets handling','Review a sample pipeline report for safe configuration','Design security gates for a development lifecycle'],
   ['Network and infrastructure defence','Segmentation, secure administration, firewall policy concepts, resilience','Review a fictional segmentation diagram','Recommend layered controls and monitoring'],
-  ['Security architecture and leadership','Zero-trust principles, architecture trade-offs, resilience, metrics, programme design','Evaluate a fictional enterprise architecture','Present a prioritised security roadmap'];
+  ['Security architecture and leadership','Zero-trust principles, architecture trade-offs, resilience, metrics, programme design','Evaluate a fictional enterprise architecture','Present a prioritised security roadmap'],
 ];
 export const learningPaths: LearningPath[] = domains.flatMap(([domain,summary], index) => levels.map((level, n) => ({
   id: `${String(index+1).padStart(2,'0')}-${n+1}`,

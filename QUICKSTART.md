@@ -125,7 +125,7 @@ pnpm dev
 
 ### Frontend
 - `src/app/page.tsx` - Home page
-- `src/app/dashboard/page.tsx` - Dashboard
+- `src/training/TrainingApp.tsx` - Cases and progress
 - `src/components/auth/LoginForm.tsx` - Login
 - `src/store/auth.ts` - Auth state
 - `src/types/index.ts` - TypeScript types

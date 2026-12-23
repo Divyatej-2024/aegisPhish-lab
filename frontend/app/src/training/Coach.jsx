@@ -1,5 +1,5 @@
 import React,{useEffect,useRef,useState} from 'react';
-import { topics, coachReply, localIntent, modelAvailability, createCoachModel, classifyWithModel } from './coach';
+import { topics, coachReply, localIntent, modelAvailability, createCoachModel, classifyWithModel } from './coaching';
 
 export default function Coach({lesson=null,stage=0,revealed=false,answers={},embedded=false}){
   const [open,setOpen]=useState(!embedded);
@@ -46,19 +46,24 @@ export default function Coach({lesson=null,stage=0,revealed=false,answers={},emb
     setMessages(old=>[...old.slice(-7),{question:text.slice(0,240),answer:coachReply(selected,{lesson,stage,revealed,answers,question:text}),mode:useAI?'On-device AI assisted':'Reviewed guidance'}]);
     setWorking(false);
   }
-  return <section className={'coach-panel '+(embedded?'coach-embedded':'')} aria-label="EnPhiSim training assistant">
-    <header className="coach-header"><div className="coach-mark" aria-hidden="true">✦</div><div><h2>Aegis Learning Assistant</h2><p>{lesson?'Case-aware coaching · Level '+lesson.id:'Defensive security coach'}</p></div>{embedded&&<button className="secondary" aria-expanded={open} onClick={()=>setOpen(!open)}>{open?'Hide assistant':'Ask assistant'}</button>}</header>
-    {open&&<div className="coach-content">
-      <div className="coach-mode"><span className={'coach-mode-dot '+(status==='enabled'?'on':'')}/><strong>{status==='enabled'?'On-device AI enabled':'Reviewed guidance mode'}</strong>{['available','downloadable','downloading'].includes(status)&&<button className="secondary" disabled={working} onClick={enable}>Enable on-device AI</button>}{status==='enabled'&&<button className="secondary" onClick={disable}>Disable AI</button>}{status==='loading'&&<button className="secondary" onClick={disable}>Cancel model setup</button>}</div>
-      {status==='loading'&&<p role="status">Preparing browser AI… {progress}%</p>}
-      {status==='unavailable'&&<p className="subtle">Browser AI is unavailable here. The assistant still offers reviewed, case-aware guidance.</p>}
-      {['available','downloadable','downloading'].includes(status)&&<p className="subtle">Optional browser AI recognises coaching questions locally. Enabling may download a model. No cloud AI account is needed.</p>}
-      <p className="subtle">Ask about the current case, evidence, verification or learning progress. Do not enter real credentials, personal data or incident records.</p>
-      <div className="coach-topics">{topics.map(t=><button key={t.id} className="secondary" disabled={working} onClick={()=>ask(t.label,t.id)}>{t.label}</button>)}</div>
-      {messages.length>0&&<div className="coach-messages" aria-live="polite">{messages.map((m,i)=><div key={i} className="coach-exchange"><p className="coach-question">{m.question}</p><div className="coach-answer"><span>{m.mode}</span><p>{m.answer}</p></div></div>)}</div>}
-      <form className="coach-form" onSubmit={e=>{e.preventDefault();ask(question);}}><label className="sr-only" htmlFor={embedded?'case-coach-question':'coach-question'}>Ask a defensive training question</label><input id={embedded?'case-coach-question':'coach-question'} value={question} onChange={e=>setQuestion(e.target.value)} maxLength={240} placeholder="Ask about evidence or verification…" autoComplete="off"/><button className="primary" disabled={!question.trim()||working} type="submit">{working?'Working…':'Ask'}</button></form>
-      {messages.length>0&&<button className="secondary coach-clear" onClick={()=>{generation.current++;setMessages([]);setQuestion('');setWorking(false);}}>Clear conversation</button>}
-      <p className="coach-footnote">Coaching is educational, not a live security assessment. Conversations are not saved to Supabase.</p>
-    </div>}
+  const canEnable=['available','downloadable','downloading'].includes(status);
+  const inputId=embedded?'case-coach-question':'coach-question';
+  return <section className="coach" aria-label="Coach">
+    {embedded&&<button type="button" aria-expanded={open} onClick={()=>setOpen(!open)}>{open?'Hide coach':'Ask the coach'}</button>}
+    {open&&<>
+      <p>Pick a question or type your own. The coach only gives prepared guidance about the cases. Don't type passwords or details of a real incident.</p>
+      <div className="actions">{topics.map(t=><button type="button" key={t.id} disabled={working} onClick={()=>ask(t.label,t.id)}>{t.label}</button>)}</div>
+      {messages.length>0&&<div className="messages" aria-live="polite">{messages.map((m,i)=><div key={i}><p><b>{m.question}</b></p><p>{m.answer}</p></div>)}</div>}
+      <form onSubmit={e=>{e.preventDefault();ask(question);}}>
+        <label htmlFor={inputId}>Your question</label>
+        <div className="answer-row"><input id={inputId} value={question} onChange={e=>setQuestion(e.target.value)} maxLength={240} autoComplete="off"/><button className="primary" disabled={!question.trim()||working} type="submit">{working?'Working':'Ask'}</button></div>
+      </form>
+      {(canEnable||status==='enabled'||status==='loading')&&<div className="actions">
+        {canEnable&&<button type="button" disabled={working} onClick={enable}>Use this browser's AI to understand questions</button>}
+        {status==='enabled'&&<button type="button" onClick={disable}>Stop using browser AI</button>}
+        {status==='loading'&&<><button type="button" onClick={disable}>Cancel</button><span role="status">Preparing browser AI: {progress}%</span></>}
+        {canEnable&&<span className="quiet">It runs on this device and may download a model first.</span>}
+      </div>}
+    </>}
   </section>;
 }

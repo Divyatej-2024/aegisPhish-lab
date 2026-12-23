@@ -1,6 +1,8 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { lessons, modules } from './lessons';
 import { scenarios, scenarioThemes } from './scenarios';
+import { byModule, caseStatus, toReview } from './progress';
+import { buildCaseReport } from './case-report';
 import { localAnswers, saveLocal, sanitizeAnswers, summarize, nextLesson } from './store';
 
 describe('Aegis defensive learning catalogue', () => {
@@ -58,7 +60,41 @@ describe('learner progress validation', () => {
   });
 
   it('treats corrupt local storage as empty progress', () => {
-    localStorage.setItem('aegis.training.v1.local', '{invalid');
+    localStorage.setItem('enphisim.training.v1.local', '{invalid');
     expect(localAnswers()).toEqual({});
+  });
+});
+
+describe('progress by topic', () => {
+  it('puts every case in exactly one topic and none is empty', () => {
+    const topics = byModule();
+    expect(topics.flatMap((topic) => topic.cases)).toHaveLength(126);
+    expect(topics.every((topic) => topic.cases.length > 0)).toBe(true);
+  });
+
+  it('separates safe, risky and unanswered cases', () => {
+    const answers = { 1: lessons[0].correct, 2: (lessons[1].correct + 1) % 3 };
+    expect(lessons.slice(0, 3).map((lesson) => caseStatus(answers, lesson))).toEqual(['safe', 'review', 'new']);
+    expect(toReview(answers).map((lesson) => lesson.id)).toEqual([2]);
+  });
+});
+
+describe('case report', () => {
+  const build = (choice, note) => buildCaseReport({ lesson: lessons[1], scenario: scenarios[1], choice, note, date: new Date('2026-12-23') });
+
+  it('records the evidence and a safe decision', () => {
+    const report = build(lessons[1].correct, '');
+    expect(report).toContain('- Date: 2026-12-23');
+    expect(report).toContain('Everything in it is made up.');
+    expect(report).toContain(scenarios[1].safe);
+    expect(report).not.toContain('Recommended instead');
+    expect(report).not.toContain('## Reasoning');
+  });
+
+  it('adds the safer option after a risky choice, and keeps a note on one line', () => {
+    const report = build((lessons[1].correct + 1) % 3, 'No order\n# Not a heading');
+    expect(report).toContain('Recommended instead: ' + lessons[1].options[lessons[1].correct]);
+    expect(report).toContain('No order # Not a heading');
+    expect(report).not.toMatch(/^# Not a heading/m);
   });
 });

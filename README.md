@@ -22,14 +22,9 @@ aegis-phish-lab/
 ## Tech Stack
 
 ### Frontend
-- Next.js 15 with App Router
-- TypeScript
-- TailwindCSS
-- shadcn-style UI components
-- Framer Motion
-- Zustand
-- React Query
-- Axios
+- Next.js 15 with App Router, React 19 and TypeScript
+- One stylesheet, `frontend/app/src/styles/aegis.css`, in the same design as PipeSentinel
+- No sign-in. Progress is saved in the browser, or in Supabase if it is set up
 
 ### Backend
 - Go 1.23
@@ -52,7 +47,18 @@ aegis-phish-lab/
 - Kubernetes manifests in `infra/k8s`
 - GitHub Actions CI/CD
 
-## Core Features
+## What learners can do
+
+- Work through 126 made-up cases: inspect a report, compare it with a trusted record, decide, then review the result
+- See every case by topic, and retry the ones that went wrong
+- Write up a decision and copy it as a case report
+- Answer 18 short CTF questions and take a seven-part cryptography course
+
+The curriculum page lists study outlines, not full lessons.
+
+## Backend features (development scaffolding)
+
+The front end does not use these.
 
 - Authentication: register, login, logout
 - JWT tokens with bcrypt password hashing
@@ -83,7 +89,13 @@ pnpm install
 
 ```bash
 cp backend/.env.example backend/.env
-cp frontend/app/.env.local.example frontend/app/.env.local
+cp frontend/app/.env.example frontend/app/.env.local
+```
+
+### Run the front end on its own
+
+```bash
+pnpm --filter @aegisphish-lab/frontend dev
 ```
 
 ### Start local stack

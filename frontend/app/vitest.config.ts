@@ -1,9 +1,10 @@
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
+  resolve: { alias: { '@': new URL('./src', import.meta.url).pathname } },
   test: {
     environment: 'jsdom',
-    include: ['src/training/**/*.test.js'],
+    include: ['src/**/*.test.{js,ts}'],
     clearMocks: true,
     restoreMocks: true,
   },

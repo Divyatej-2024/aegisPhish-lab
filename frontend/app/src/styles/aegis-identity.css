@@ -1,41 +1,51 @@
-:root{color-scheme:light;--aegis-ink:#171526;--aegis-muted:#68677a;--aegis-paper:#f7f5f1;--aegis-violet:#6654d9;--aegis-amber:#f0a44b;--aegis-line:#e5e1eb;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+:root{color-scheme:dark;--aegis-ink:#F2F6FC;--aegis-muted:#B8C4D6;--aegis-paper:#080B12;--aegis-blue:#168BFF;--aegis-red:#FF1744;--aegis-line:#23334A;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 html,body{min-height:100%;background:var(--aegis-paper);color:var(--aegis-ink)}
-body{background:radial-gradient(ellipse at 82% 0%,#eee9ff 0,transparent 35%),var(--aegis-paper)}
-::selection{background:#d9d1ff;color:#211b48}
-a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--aegis-violet);outline-offset:3px}
-.aegis-training.shell{--bg:#f7f5f1;--panel:#fff;--line:#e5e1eb;--text:#171526;--muted:#68677a;--accent:#6654d9;color-scheme:light;background:var(--aegis-paper);color:var(--aegis-ink);max-width:none}
-.aegis-training .training-header{background:#fff;border-bottom:1px solid var(--aegis-line);position:sticky;top:0;z-index:20}
-.aegis-training .brand{color:#171526}.aegis-training .brand-mark{display:grid;place-items:center;background:#6654d9;color:white;border-radius:12px;width:42px;height:42px;font-weight:900}
-.aegis-training .brand small{color:#777286}
-.aegis-training .nav-button{color:#5e5a70}.aegis-training .nav-button:hover{color:#6654d9}
-.aegis-training .storage-status{border-color:#e5e1eb;color:#68677a;background:#fff}.aegis-training .connected{color:#4e8b67}
-.aegis-training .course-nav,.aegis-training .training-card{background:#fff;border:1px solid #e5e1eb;box-shadow:0 16px 44px #27203a0c}
-.aegis-training .training-card h1,.aegis-training .training-card h2,.aegis-training .course-nav h3{color:#171526}
-.aegis-training .eyebrow{color:#6654d9}
-.aegis-training progress{background:#eeeaf5;accent-color:#6654d9}.aegis-training progress::-webkit-progress-bar{background:#eeeaf5}.aegis-training progress::-webkit-progress-value{background:#6654d9}.aegis-training progress::-moz-progress-bar{background:#6654d9}
-.aegis-training .lesson-grid button{background:#f6f4fa;color:#68677a;border-color:#e5e1eb}.aegis-training .lesson-grid button.done{color:#4e8b67;border-color:#9ac7a9;background:#f1f8f2}.aegis-training .lesson-grid button.current{background:#6654d9;color:white;border-color:#6654d9}
-.aegis-training .storage-card{border-color:#e5e1eb}.aegis-training .storage-card p,.aegis-training .storage-card small,.aegis-training .aside-caption,.aegis-training .subtle{color:#68677a}
-.aegis-training .stat-grid div,.aegis-training .welcome-details div,.aegis-training .module-row,.aegis-training .case-brief,.aegis-training .case-workspace,.aegis-training .case-notes{background:#fbfaff;border-color:#e5e1eb}
-.aegis-training .stat-grid strong,.aegis-training .welcome-details strong{color:#6654d9}
-.aegis-training .stat-grid span,.aegis-training .welcome-details span,.aegis-training .module-details span{color:#68677a}
-.aegis-training .primary{background:#6654d9;border-color:#6654d9;color:#fff}.aegis-training .primary:hover:not(:disabled){background:#5140c2}
-.aegis-training .secondary{background:#fff;border-color:#d7d1e5;color:#37334a}.aegis-training .secondary:hover:not(:disabled){border-color:#6654d9;color:#5140c2}
-.aegis-training .option,.aegis-training .action-option{background:#fbfaff;border-color:#e5e1eb;color:#29263a}.aegis-training .option.selected,.aegis-training .option.correct{background:#f0edff;border-color:#887be5}
+body{background:radial-gradient(ellipse at 82% 0%,#10233C 0,transparent 35%),var(--aegis-paper)}
+::selection{background:#168BFF;color:#F2F6FC}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--aegis-blue);outline-offset:3px}
+.aegis-training.shell{--bg:#080B12;--panel:#101827;--line:#23334A;--text:#F2F6FC;--muted:#B8C4D6;--accent:#168BFF;color-scheme:dark;background:var(--aegis-paper);color:var(--aegis-ink);max-width:none}
+.aegis-training .training-header{background:#101827;border-bottom:1px solid var(--aegis-line);position:sticky;top:0;z-index:20}
+.aegis-training .brand{color:#F2F6FC}.aegis-training .brand-mark{display:grid;place-items:center;background:#168BFF;color:white;border-radius:12px;width:42px;height:42px;font-weight:900}
+.aegis-training .brand small{color:#B8C4D6}
+.aegis-training .nav-button{color:#B8C4D6}.aegis-training .nav-button:hover{color:#168BFF}
+.aegis-training .storage-status{border-color:#23334A;color:#B8C4D6;background:#101827}.aegis-training .connected{color:#4e8b67}
+.aegis-training .course-nav,.aegis-training .training-card{background:#101827;border:1px solid #23334A;box-shadow:0 16px 44px #27203a0c}
+.aegis-training .training-card h1,.aegis-training .training-card h2,.aegis-training .course-nav h3{color:#F2F6FC}
+.aegis-training .eyebrow{color:#168BFF}
+.aegis-training progress{background:#182438;accent-color:#168BFF}.aegis-training progress::-webkit-progress-bar{background:#182438}.aegis-training progress::-webkit-progress-value{background:#168BFF}.aegis-training progress::-moz-progress-bar{background:#168BFF}
+.aegis-training .lesson-grid button{background:#101827;color:#B8C4D6;border-color:#23334A}.aegis-training .lesson-grid button.done{color:#4e8b67;border-color:#9ac7a9;background:#f1f8f2}.aegis-training .lesson-grid button.current{background:#168BFF;color:white;border-color:#168BFF}
+.aegis-training .storage-card{border-color:#23334A}.aegis-training .storage-card p,.aegis-training .storage-card small,.aegis-training .aside-caption,.aegis-training .subtle{color:#B8C4D6}
+.aegis-training .stat-grid div,.aegis-training .welcome-details div,.aegis-training .module-row,.aegis-training .case-brief,.aegis-training .case-workspace,.aegis-training .case-notes{background:#101827;border-color:#23334A}
+.aegis-training .stat-grid strong,.aegis-training .welcome-details strong{color:#168BFF}
+.aegis-training .stat-grid span,.aegis-training .welcome-details span,.aegis-training .module-details span{color:#B8C4D6}
+.aegis-training .primary{background:#168BFF;border-color:#168BFF;color:#101827}.aegis-training .primary:hover:not(:disabled){background:#00D4FF}
+.aegis-training .secondary{background:#101827;border-color:#34465E;color:#B8C4D6}.aegis-training .secondary:hover:not(:disabled){border-color:#168BFF;color:#00D4FF}
+.aegis-training .option,.aegis-training .action-option{background:#101827;border-color:#23334A;color:#F2F6FC}.aegis-training .option.selected,.aegis-training .option.correct{background:#142A43;border-color:#00D4FF}
 .aegis-training .result,.aegis-training .notice{background:#edf6ef;border-color:#b8d8c0;color:#244b30}.aegis-training .error{background:#fff0ed;border-color:#e8b5a9;color:#702c25}
-.aegis-training .module-icon{background:#f0edff;color:#6654d9}
-.aegis-training .case-stages li{border-color:#e5e1eb;color:#68677a}.aegis-training .case-stages li.active,.aegis-training .case-stages li.complete{color:#6654d9;border-color:#6654d9}.aegis-training .case-stages li span{background:#eeeaf5}.aegis-training .case-stages li.active span{background:#6654d9;color:white}
-.aegis-training .evidence{background:#fff8ed;border-color:#f0a44b}.aegis-training .evidence strong,.aegis-training .case-notes summary{color:#a45d13}
-.aegis-training .scenario-console{background:#fbfaff;border-color:#ded8ed}
+.aegis-training .module-icon{background:#142A43;color:#168BFF}
+.aegis-training .case-stages li{border-color:#23334A;color:#B8C4D6}.aegis-training .case-stages li.active,.aegis-training .case-stages li.complete{color:#168BFF;border-color:#168BFF}.aegis-training .case-stages li span{background:#182438}.aegis-training .case-stages li.active span{background:#168BFF;color:white}
+.aegis-training .evidence{background:#fff8ed;border-color:#FF1744}.aegis-training .evidence strong,.aegis-training .case-notes summary{color:#a45d13}
+.aegis-training .scenario-console{background:#101827;border-color:#23334A}
 @media(max-width:800px){.aegis-training .training-header{position:static;display:block}.aegis-training .training-header nav{justify-content:flex-start;margin-top:12px;gap:8px}.aegis-training .storage-status{white-space:normal}.aegis-training .training-layout{padding-top:18px}}
 @media(max-width:480px){.aegis-training .brand-mark{width:36px;height:36px}.aegis-training .training-header nav{display:flex;flex-wrap:wrap}.aegis-training .nav-button{padding:7px 5px;font-size:12px}}
 
 /* Shared learner and account surfaces */
 .min-h-screen.bg-background.text-white{background:var(--aegis-paper)!important;color:var(--aegis-ink)!important}
-.min-h-screen.bg-background.text-white .bg-slate-950\/80,.min-h-screen.bg-background.text-white .bg-slate-950\/70{background:#fff!important;border-color:#e5e1eb!important;box-shadow:0 16px 44px #27203a0c}
-.min-h-screen.bg-background.text-white .text-white{color:#171526!important}
-.min-h-screen.bg-background.text-white .text-slate-300,.min-h-screen.bg-background.text-white .text-slate-400,.min-h-screen.bg-background.text-white .text-muted-foreground{color:#68677a!important}
-.min-h-screen.bg-background.text-white .text-sky-300,.min-h-screen.bg-background.text-white .text-emerald-300{color:#6654d9!important}
-.min-h-screen.bg-background.text-white .border-white\/10{border-color:#e5e1eb!important}
-.min-h-screen.bg-background.text-white .bg-sky-400\/5{background:#f0edff!important}
-.min-h-screen.bg-background.text-white input,.min-h-screen.bg-background.text-white textarea,.min-h-screen.bg-background.text-white select{background:#fff!important;color:#171526!important;border-color:#d7d1e5!important}
+.min-h-screen.bg-background.text-white .bg-slate-950\/80,.min-h-screen.bg-background.text-white .bg-slate-950\/70{background:#101827!important;border-color:#23334A!important;box-shadow:0 16px 44px #27203a0c}
+.min-h-screen.bg-background.text-white .text-white{color:#F2F6FC!important}
+.min-h-screen.bg-background.text-white .text-slate-300,.min-h-screen.bg-background.text-white .text-slate-400,.min-h-screen.bg-background.text-white .text-muted-foreground{color:#B8C4D6!important}
+.min-h-screen.bg-background.text-white .text-sky-300,.min-h-screen.bg-background.text-white .text-emerald-300{color:#168BFF!important}
+.min-h-screen.bg-background.text-white .border-white\/10{border-color:#23334A!important}
+.min-h-screen.bg-background.text-white .bg-sky-400\/5{background:#142A43!important}
+.min-h-screen.bg-background.text-white input,.min-h-screen.bg-background.text-white textarea,.min-h-screen.bg-background.text-white select{background:#101827!important;color:#F2F6FC!important;border-color:#34465E!important}
 .min-h-screen.bg-background.text-white button{border-radius:9px}
+
+/* Shared Aegis / Nexus Sentinel palette: semantic status colours. */
+.aegis-training .connected{color:#19D99B}
+.aegis-training .lesson-grid button.done{color:#19D99B;border-color:#26775F;background:#102A26}
+.aegis-training .result,.aegis-training .notice{background:#102A26;border-color:#26775F;color:#A5F3D5}
+.aegis-training .error{background:#321521;border-color:#A62A45;color:#FFB6C4}
+.aegis-training .evidence{background:#321521;border-color:#FF1744}
+.aegis-training .evidence strong,.aegis-training .case-notes summary{color:#FF8097}
+.aegis-training .primary{color:#080B12}
+.aegis-training .brand-mark,.aegis-symbol{color:#080B12}

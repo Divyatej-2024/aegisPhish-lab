@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   icons: { icon: '/aegis-icon.svg', apple: '/aegis-icon.svg' },
 };
 
-export const viewport: Viewport = { themeColor: '#6654d9' };
+export const viewport: Viewport = { themeColor: '#080B12' };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (

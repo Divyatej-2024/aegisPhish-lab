@@ -1,7 +1,7 @@
 import TrainingApp from '@/training/TrainingApp';
 
 export const metadata = {
-  title: 'Defensive Training | Aegis Phish Lab',
+  title: 'Cases',
   description: '126 fictional defensive cybersecurity lessons with guided investigation, verification, response and debrief.',
 };
 

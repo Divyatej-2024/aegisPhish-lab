@@ -1,30 +1,37 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
-import '../styles/globals.css';
-import '../training/training.css';
-import '../styles/aegis-identity.css';
-import '../styles/aegis-home.css';
-import '../styles/aegis-learning.css';
-import '../styles/aegis-legal.css';
-import { QueryProvider } from './query-provider';
+import '@fontsource/atkinson-hyperlegible/latin-400.css';
+import '@fontsource/atkinson-hyperlegible/latin-700.css';
+import '../styles/aegis.css';
+import { SiteHeader } from '@/components/SiteHeader';
+import { SiteFooter } from '@/components/SiteFooter';
 import { PwaRegistration } from './pwa-registration';
 
 export const metadata: Metadata = {
   title: { default: 'Aegis Phish Lab', template: '%s | Aegis Phish Lab' },
-  description: 'A defensive cybersecurity learning academy built around fictional scenarios.',
+  description: 'Practise checking suspicious messages, payments and sign-ins with 126 made-up cases.',
   applicationName: 'Aegis Phish Lab',
   manifest: '/manifest.webmanifest',
   appleWebApp: { capable: true, statusBarStyle: 'default', title: 'Aegis Lab' },
   icons: { icon: '/aegis-icon.svg', apple: '/aegis-icon.svg' },
 };
 
-export const viewport: Viewport = { themeColor: '#6654d9' };
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#23607f' },
+    { media: '(prefers-color-scheme: dark)', color: '#1d4a61' },
+  ],
+};
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
-      <body className="bg-background text-white">
-        <QueryProvider><PwaRegistration />{children}</QueryProvider>
+      <body>
+        <a className="skip" href="#main">Skip to content</a>
+        <PwaRegistration />
+        <SiteHeader />
+        <div id="main">{children}</div>
+        <SiteFooter />
       </body>
     </html>
   );

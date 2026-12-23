@@ -14,6 +14,10 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   typedRoutes: true,
+  // Pages from version 1 that no longer exist.
+  async redirects() {
+    return ['/dashboard', '/login', '/register'].map((source) => ({ source, destination: '/training', permanent: false }));
+  },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];
   },

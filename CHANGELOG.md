@@ -5,6 +5,35 @@ All notable changes to Aegis Phish Lab will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.0] - 2026-12-23
+
+Front end only. The backends are unchanged.
+
+### Added
+- Progress board showing all 126 cases by topic, with a retry button for risky answers.
+- Side-by-side view of the report and the trusted record in every case.
+- Case reports to copy, with the learner's own reasoning.
+- A playable case on the home page, links to individual cases, and dark mode.
+- Browser tests for layout, text contrast on every page, and the main journeys.
+
+### Fixed
+- The home page headline was dark text on a dark background.
+- A wrong CTF or cryptography answer showed the solution straight away.
+- Correct answers with a full stop or hyphen were marked wrong in the cryptography course.
+- The question for each case was never shown on the decision step.
+- Two files whose names differed only by a capital letter, which could break the build on Windows.
+- The test for damaged saved data checked the wrong storage key, so it proved nothing.
+
+### Changed
+- New design shared with PipeSentinel. One stylesheet replaces six, plus Tailwind.
+- The curriculum page now says plainly that its entries are outlines, not lessons.
+
+### Removed
+- Sign-in, registration and the placeholder dashboard. They asked for a password, but nothing in the app used the account. The old addresses lead to the cases page.
+- Unused packages: Tailwind, Framer Motion, Recharts, Axios, Zustand and React Query.
+
+Saved case answers and CTF progress carry over.
+
 ## [1.0.0] - 2024-05-20
 
 ### Added

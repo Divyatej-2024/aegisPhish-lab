@@ -4,8 +4,8 @@ export const metadata = { title: 'Terms of Use' };
 
 export default function TermsPage() {
  return <main className="aegis-legal"><article className="aegis-legal-wrap">
-  <Link href="/legal" className="aegis-back-link">← Legal centre</Link>
-  <header className="aegis-legal-hero"><p className="aegis-eyebrow">SERVICE CONDITIONS</p><h1>Terms of Use</h1><p>These draft terms govern access to Aegis Phish Lab, an educational platform for defensive cybersecurity learning using fictional scenarios. The operator should obtain legal review and complete the operator details before public launch.</p><p className="aegis-legal-updated">Last reviewed: 22 December 2026 · Draft for operator verification</p></header>
+  <Link href="/legal" className="aegis-back-link">Back to the legal centre</Link>
+  <header className="aegis-legal-hero"><h1>Terms of Use</h1><p>These draft terms govern access to Aegis Phish Lab, an educational platform for defensive cybersecurity learning using fictional scenarios. The operator should obtain legal review and complete the operator details before public launch.</p><p className="aegis-legal-updated">Last reviewed: 22 December 2026 · Draft for operator verification</p></header>
   <div className="aegis-legal-content">
    <h2>1. Acceptance and eligibility</h2><p>By accessing the service, you agree to these terms and the Acceptable Use & Safety rules. If you do not agree, do not use the service. The operator must publish the minimum age and any account eligibility requirements before enabling registration.</p>
    <h2>2. Educational purpose only</h2><p>Aegis provides explanations, fictional case studies, defensive exercises and synthetic CTF-style knowledge checks. It is not a penetration-testing authorisation, incident-response consultancy, legal service, certification authority or guarantee of employment or professional competence.</p>
@@ -17,6 +17,6 @@ export default function TermsPage() {
    <h2>8. Disclaimers and liability</h2><p>To the extent permitted by law, the service is provided for educational purposes without a promise that content is complete, error-free, suitable for a particular purpose or sufficient to secure any system. Nothing in these terms excludes or limits liability that cannot lawfully be excluded, including applicable consumer rights, liability for fraud, or liability for death or personal injury caused by negligence.</p>
    <h2>9. Governing law</h2><p>These terms should identify the operator's appropriate governing law and courts after legal review. If the operator is established in England and Wales, the intended governing law may be the law of England and Wales, subject to mandatory consumer protections and jurisdiction rules. Do not use this clause until the operator's establishment and user audience have been confirmed.</p>
    <h2>10. Contact and complaints</h2><p>Insert the operator's legal name and monitored contact details before launch. If you believe the service has been misused, report the concern using the published contact route.</p>
-  </div><footer className="aegis-legal-footer"><Link href="/acceptable-use">Acceptable use</Link><Link href="/privacy">Privacy</Link><Link href="/copyright">Copyright</Link></footer>
+  </div>
  </article></main>;
 }

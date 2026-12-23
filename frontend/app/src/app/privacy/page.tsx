@@ -4,8 +4,8 @@ export const metadata = { title: 'Privacy Notice' };
 
 export default function PrivacyPage() {
  return <main className="aegis-legal"><article className="aegis-legal-wrap">
-  <Link href="/legal" className="aegis-back-link">← Legal centre</Link>
-  <header className="aegis-legal-hero"><p className="aegis-eyebrow">DATA PROTECTION</p><h1>Privacy Notice</h1><p>This notice explains the intended data practices for Aegis Phish Lab, an educational cybersecurity learning project. It is a deployment-specific template: the operator must confirm the actual data flows, controller identity, retention periods and provider contracts before relying on it.</p><p className="aegis-legal-updated">Last reviewed: 22 December 2026 · Draft for operator verification</p></header>
+  <Link href="/legal" className="aegis-back-link">Back to the legal centre</Link>
+  <header className="aegis-legal-hero"><h1>Privacy Notice</h1><p>This notice explains the intended data practices for Aegis Phish Lab, an educational cybersecurity learning project. It is a deployment-specific template: the operator must confirm the actual data flows, controller identity, retention periods and provider contracts before relying on it.</p><p className="aegis-legal-updated">Last reviewed: 22 December 2026 · Draft for operator verification</p></header>
   <div className="aegis-legal-content">
    <div className="aegis-legal-note"><strong>Controller details must be completed before public launch.</strong> The person or organisation operating the live service must publish its legal name, a working privacy contact address, and any required representative or Data Protection Officer details. Do not invent or omit these details where legally required.</div>
    <h2>1. Who is responsible?</h2><p>The service operator is the data controller for personal data processed to operate the service, unless the operator's actual arrangements establish a different role. Hosting, authentication, database, security and analytics providers may process data as processors or independent controllers under their own terms. The operator must identify the providers and link to their current privacy information.</p>
@@ -17,6 +17,6 @@ export default function PrivacyPage() {
    <h2>7. Cookies and local storage</h2><p>The application may use essential authentication/session technologies and browser local storage for learning progress. The operator must inventory all cookies, local storage keys, analytics and third-party scripts in the deployed build, explain their purposes and obtain consent where legally required. This notice does not claim that the site uses no cookies.</p>
    <h2>8. Children and education settings</h2><p>The operator must decide and clearly publish the intended minimum age, obtain any required parental or institutional permissions, and apply appropriate safeguards if children may use the service. Do not collect children's personal data unless the service has been designed and reviewed for that purpose.</p>
    <h2>9. Changes and contact</h2><p>Material changes to data practices should be reflected in an updated notice with a new review date. Insert the operator's monitored privacy contact before launch. This template is not a substitute for a data protection impact assessment where one is required.</p>
-  </div><footer className="aegis-legal-footer"><Link href="/terms">Terms</Link><Link href="/security">Security</Link><Link href="/copyright">Copyright</Link></footer>
+  </div>
  </article></main>;
 }

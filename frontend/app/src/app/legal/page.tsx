@@ -6,7 +6,7 @@ const documents = [
   {href:'/copyright',title:'Copyright & Licensing',detail:'Software licence, learning content, third-party materials and permitted reuse.'},
   {href:'/acceptable-use',title:'Acceptable Use & Safety',detail:'Boundaries for authorised, defensive and educational use.'},
   {href:'/security',title:'Security & Vulnerability Reporting',detail:'Platform safeguards, limitations and responsible disclosure.'},
-];
+] as const;
 
 export default function LegalPage() {
   return <main className="aegis-legal"><div className="aegis-legal-wrap">

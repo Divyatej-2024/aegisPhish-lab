@@ -99,7 +99,7 @@ export async function openCloud(captchaToken) {
     user_id: 'eq.' + user.id,
     course_version: 'eq.' + COURSE_VERSION,
   });
-  const result = await api('/rest/v1/enphisim_training_progress?' + params.toString(), session.access_token);
+  const result = await api('/rest/v1/aegis_training_progress?' + params.toString(), session.access_token);
   checkResponse(result, 'Progress retrieval');
   const rows = await result.json();
   return { userId: user.id, answers: sanitizeAnswers(Object.fromEntries(rows.map(row => [row.lesson_id, row.answer_index]))) };
@@ -109,7 +109,7 @@ export async function saveCloud(userId, lessonId, answerIndex) {
   if (!session) throw new Error('Cloud session expired. Reconnect to continue.');
   const user = await verifyUser(session);
   if (user.id !== userId) throw new Error('Cloud learner identity changed.');
-  const response = await api('/rest/v1/enphisim_training_progress?on_conflict=user_id,course_version,lesson_id', session.access_token, {
+  const response = await api('/rest/v1/aegis_training_progress?on_conflict=user_id,course_version,lesson_id', session.access_token, {
     method: 'POST',
     headers: { Prefer: 'resolution=merge-duplicates,return=representation' },
     body: JSON.stringify({ user_id: userId, course_version: COURSE_VERSION, lesson_id: lessonId, answer_index: answerIndex }),
@@ -123,7 +123,7 @@ export async function clearCloud(userId) {
   const user = await verifyUser(session);
   if (user.id !== userId) throw new Error('Cloud learner identity changed.');
   const params = new URLSearchParams({ user_id: 'eq.' + userId, course_version: 'eq.' + COURSE_VERSION });
-  const response = await api('/rest/v1/enphisim_training_progress?' + params.toString(), session.access_token, { method: 'DELETE' });
+  const response = await api('/rest/v1/aegis_training_progress?' + params.toString(), session.access_token, { method: 'DELETE' });
   checkResponse(response, 'Progress deletion');
 }
 export function forgetCloudSession() { localStorage.removeItem(authKey); }

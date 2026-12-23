@@ -104,8 +104,8 @@ pnpm --filter @aegisphish-lab/frontend dev
 Accounts are optional. Without these steps the site works the same, and progress stays in the browser.
 
 1. Create a project at supabase.com. In the SQL editor, run the files in `supabase/migrations` in order.
-2. Under Authentication, open the email templates. In both "Confirm signup" and "Magic Link", show the code by adding `{{ .Token }}`.
-3. Set up your own SMTP provider in Supabase. Its built-in email is only meant for testing.
+2. Set up your own SMTP provider in Supabase. Its built-in email only reaches members of your own Supabase team.
+3. Under Authentication, open the email templates. In both "Confirm signup" and "Magic Link", show the code by adding `{{ .Token }}`. New free projects can only edit these after step 2.
 4. Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` in your host's settings, then deploy again. Never use the secret or service role key here.
 5. Optional: turn on Turnstile CAPTCHA in Supabase, and set `NEXT_PUBLIC_TURNSTILE_SITE_KEY`.
 

@@ -13,6 +13,11 @@ jobs:
   chromium-ui:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      # Made-up settings: the browser tests answer these requests themselves.
+      NEXT_PUBLIC_SUPABASE_URL: https://test.supabase.co
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_test
+      AEGISPHISH_ACCOUNTS: "1"
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4

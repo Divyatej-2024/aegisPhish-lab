@@ -5,6 +5,21 @@ All notable changes to Aegis Phish Lab will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.0] - 2026-12-24
+
+### Added
+- Practice inbox: eight generated messages arrive each round, some genuine and some tricks. The level adapts, and clues a learner misses come up more often.
+- Accounts: sign in with an emailed code to keep cases, inbox level and CTF flags across devices. Learners can clear their progress or delete their account.
+- Movement when messages arrive, answers are marked and progress changes. It is off for people who ask their device for less motion.
+
+### Changed
+- Anonymous online saving is replaced by email sign-in. Anyone already using it keeps their progress, and it is now opened automatically.
+- Progress in the browser moves into the account at sign-in, so it is not left for the next person on a shared computer.
+- Clearing progress asks on the page instead of in a browser pop-up.
+
+### Database
+- Run `supabase/migrations/202612240001_aegis_accounts.sql` before turning accounts on.
+
 ## [2.0.0] - 2026-12-23
 
 Front end only. The backends are unchanged.

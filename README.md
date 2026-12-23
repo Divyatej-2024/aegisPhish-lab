@@ -24,7 +24,7 @@ aegis-phish-lab/
 ### Frontend
 - Next.js 15 with App Router, React 19 and TypeScript
 - One stylesheet, `frontend/app/src/styles/aegis.css`, in the same design as PipeSentinel
-- No sign-in. Progress is saved in the browser, or in Supabase if it is set up
+- Progress is saved in the browser. If Supabase is set up, learners can sign in with an emailed code and carry on from any device
 
 ### Backend
 - Go 1.23
@@ -49,6 +49,7 @@ aegis-phish-lab/
 
 ## What learners can do
 
+- Check a practice inbox: eight newly generated messages each time, with a level that adapts and more of whatever they miss
 - Work through 126 made-up cases: inspect a report, compare it with a trusted record, decide, then review the result
 - See every case by topic, and retry the ones that went wrong
 - Write up a decision and copy it as a case report
@@ -97,6 +98,18 @@ cp frontend/app/.env.example frontend/app/.env.local
 ```bash
 pnpm --filter @aegisphish-lab/frontend dev
 ```
+
+### Turn on accounts
+
+Accounts are optional. Without these steps the site works the same, and progress stays in the browser.
+
+1. Create a project at supabase.com. In the SQL editor, run the files in `supabase/migrations` in order.
+2. Under Authentication, open the email templates. In both "Confirm signup" and "Magic Link", show the code by adding `{{ .Token }}`.
+3. Set up your own SMTP provider in Supabase. Its built-in email is only meant for testing.
+4. Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` in your host's settings, then deploy again. Never use the secret or service role key here.
+5. Optional: turn on Turnstile CAPTCHA in Supabase, and set `NEXT_PUBLIC_TURNSTILE_SITE_KEY`.
+
+Before opening sign-up to the public, finish the unfilled parts of the privacy notice.
 
 ### Start local stack
 

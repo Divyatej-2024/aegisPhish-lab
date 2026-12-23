@@ -5,6 +5,7 @@ import '@fontsource/atkinson-hyperlegible/latin-700.css';
 import '../styles/aegis.css';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
+import { LearnerProvider } from '@/account/LearnerProvider';
 import { PwaRegistration } from './pwa-registration';
 
 export const metadata: Metadata = {
@@ -29,8 +30,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         <a className="skip" href="#main">Skip to content</a>
         <PwaRegistration />
-        <SiteHeader />
-        <div id="main">{children}</div>
+        <LearnerProvider>
+          <SiteHeader />
+          <div id="main">{children}</div>
+        </LearnerProvider>
         <SiteFooter />
       </body>
     </html>

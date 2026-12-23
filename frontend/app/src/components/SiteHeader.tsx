@@ -2,8 +2,11 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { configured } from '@/account/cloud';
+import { useLearner } from '@/account/LearnerProvider';
 
 const LINKS = [
+  { href: '/inbox', label: 'Inbox' },
   { href: '/training', label: 'Cases' },
   { href: '/curriculum', label: 'Curriculum' },
   { href: '/ctf', label: 'CTF' },
@@ -11,6 +14,7 @@ const LINKS = [
 
 export function SiteHeader() {
   const path = usePathname();
+  const { learner } = useLearner();
   return (
     <header className="bar">
       <Link href="/" className="wordmark">Aegis Phish Lab</Link>
@@ -18,6 +22,7 @@ export function SiteHeader() {
         {LINKS.map(({ href, label }) => (
           <Link key={href} href={href} aria-current={path?.startsWith(href) ? 'page' : undefined}>{label}</Link>
         ))}
+        {configured && <Link href="/account" aria-current={path === '/account' ? 'page' : undefined}>{learner?.email ? 'Account' : 'Sign in'}</Link>}
       </nav>
     </header>
   );

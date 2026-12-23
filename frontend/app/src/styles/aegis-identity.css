@@ -39,3 +39,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .min-h-screen.bg-background.text-white .bg-sky-400\/5{background:#142A43!important}
 .min-h-screen.bg-background.text-white input,.min-h-screen.bg-background.text-white textarea,.min-h-screen.bg-background.text-white select{background:#101827!important;color:#F2F6FC!important;border-color:#34465E!important}
 .min-h-screen.bg-background.text-white button{border-radius:9px}
+
+/* Shared Aegis / Nexus Sentinel palette: semantic status colours. */
+.aegis-training .connected{color:#19D99B}
+.aegis-training .lesson-grid button.done{color:#19D99B;border-color:#26775F;background:#102A26}
+.aegis-training .result,.aegis-training .notice{background:#102A26;border-color:#26775F;color:#A5F3D5}
+.aegis-training .error{background:#321521;border-color:#A62A45;color:#FFB6C4}
+.aegis-training .evidence{background:#321521;border-color:#FF1744}
+.aegis-training .evidence strong,.aegis-training .case-notes summary{color:#FF8097}
+.aegis-training .primary{color:#080B12}
+.aegis-training .brand-mark,.aegis-symbol{color:#080B12}

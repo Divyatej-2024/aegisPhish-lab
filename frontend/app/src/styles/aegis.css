@@ -214,3 +214,18 @@ details h3 { margin-top: 10px; }
   .case-list button > :last-child { grid-column: 2; }
   .answer-row { flex-wrap: wrap; }
 }
+
+/* Shared dark brand palette; preserve explicit light mode. */
+:root:not([data-theme="light"]) {
+  color-scheme: dark;
+  --ground: #080B12;
+  --panel: #101827;
+  --ink: #F2F6FC;
+  --quiet: #B8C4D6;
+  --rule: #29374D;
+  --slate: #168BFF;
+  --on-slate: #080B12;
+  --review: #FF8A50;
+}
+:root:not([data-theme="light"]) .bar { background: #101827; color: #F2F6FC; border-bottom: 1px solid #29374D; }
+button, .button, .tabs a, input, select, textarea { border-radius: 8px; }

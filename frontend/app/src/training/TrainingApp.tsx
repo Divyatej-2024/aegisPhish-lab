@@ -1,13 +1,17 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import Link from 'next/link';
 import { lessons } from './lessons';
 import Walkthrough from './Walkthrough';
 import Coach from './Coach';
 import LearningHub from './LearningHub';
-import { TurnstileWidget } from './TurnstileWidget';
 import { byModule, caseStatus, statusLabel, toReview } from './progress';
-import { captchaSiteKey, configured, localAnswers, saveLocal, summarize, nextLesson, openCloud, saveCloud, clearCloud, forgetCloudSession } from './store';
+import { nextLesson, summarize } from './store';
+import { configured } from '@/account/cloud';
+import { useLearner } from '@/account/LearnerProvider';
+import { hasProgress } from '@/account/progress';
+import { ConfirmButton } from '@/components/ConfirmButton';
 
 type Status = keyof typeof statusLabel;
 type View = { name: 'progress' | 'library' | 'coach' } | { name: 'case'; id: number };
@@ -29,20 +33,15 @@ const headline = (done: number, review: number) => {
 };
 
 export default function TrainingApp() {
-  const [answers, setAnswers] = useState<Record<number, number>>({});
+  const { ready, learner, progress, error, save, clear } = useLearner();
+  const { answers } = progress;
   const [view, setView] = useState<View>({ name: 'progress' });
-  const [userId, setUserId] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
-  const [showChallenge, setShowChallenge] = useState(false);
-  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
 
   useEffect(() => {
-    setAnswers(localAnswers());
     const update = () => {
       setView(viewFromHash());
-      setError('');
       setNotice('');
       window.scrollTo(0, 0);
     };
@@ -56,71 +55,16 @@ export default function TrainingApp() {
   const openCase = (id: number) => go(`case-${id}`);
   const upNext = nextLesson(answers);
 
-  async function connectCloud() {
-    if (busy || userId) return;
-    if (captchaSiteKey && !captchaToken) {
-      setShowChallenge(true);
-      setError('Complete the security check to connect online storage.');
-      return;
-    }
-    setBusy(true);
-    setError('');
-    setNotice('');
-    try {
-      const result = await openCloud(captchaToken || undefined);
-      setUserId(result.userId);
-      setAnswers(result.answers);
-      setNotice('Connected. Answers saved in this browser stay here and were not uploaded.');
-    } catch (e) {
-      setError(e instanceof Error ? e.message : 'Could not connect. You can carry on, and answers will save in this browser.');
-    } finally {
-      setBusy(false);
-      setShowChallenge(false);
-      setCaptchaToken(null);
-    }
-  }
-
   async function saveAnswer(id: number, answer: number) {
-    if (busy) return false;
     setBusy(true);
-    setError('');
-    setNotice('');
-    try {
-      const updated = { ...answers, [id]: answer };
-      if (userId) await saveCloud(userId, id, answer);
-      else saveLocal(updated);
-      setAnswers(updated);
-      return true;
-    } catch (e) {
-      setError(e instanceof Error ? e.message : 'The answer was not confirmed as saved. Please retry.');
-      return false;
-    } finally {
-      setBusy(false);
-    }
+    const saved = await save({ answers: { ...answers, [id]: answer } });
+    setBusy(false);
+    return saved;
   }
-
-  async function resetProgress() {
-    if (!window.confirm('Delete all your saved answers? You cannot undo this.')) return;
+  async function clearAll() {
     setBusy(true);
-    setError('');
-    try {
-      if (userId) await clearCloud(userId);
-      else saveLocal({});
-      setAnswers({});
-      setNotice('Your answers were cleared.');
-    } catch (e) {
-      setError(e instanceof Error ? e.message : 'Your answers could not be cleared.');
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  function switchToLocal() {
-    forgetCloudSession();
-    const local = localAnswers();
-    setAnswers(local);
-    setUserId(null);
-    setNotice('Now saving in this browser only. Your online answers are still there.');
+    if (await clear()) setNotice('Your progress was cleared.');
+    setBusy(false);
   }
 
   const tabs = [['progress', 'Progress'], ['library', 'Library'], ['coach', 'Coach']] as const;
@@ -134,7 +78,7 @@ export default function TrainingApp() {
 
       {view.name === 'progress' && <>
         <div className="summary">
-          <h1>{headline(stats.done, review.length)}</h1>
+          <h1>{ready ? headline(stats.done, review.length) : 'Loading your progress'}</h1>
           <div className="actions">
             {upNext && <button type="button" className="primary" onClick={() => openCase(upNext)}>{stats.done ? 'Continue' : 'Start the first case'}</button>}
             {review.length > 0 && <button type="button" onClick={() => openCase(review[0].id)}>Retry {review[0].title.toLowerCase()}</button>}
@@ -158,17 +102,12 @@ export default function TrainingApp() {
           </ul>
         </section>
         <section aria-labelledby="save-title">
-          <h2 id="save-title">Where your answers are saved</h2>
-          <p>{userId ? 'Online, in a private record that only this browser can open.' : 'In this browser only. Clearing your browsing data deletes them.'}</p>
+          <h2 id="save-title">Where your progress is saved</h2>
+          <p>{learner ? `Online${learner.email ? `, in the account for ${learner.email}` : ', but only this browser can open it. Sign in with your email to use it elsewhere'}.` : 'In this browser only. Clearing your browsing data deletes it.'}</p>
           <div className="actions">
-            {userId && <button type="button" disabled={busy} onClick={switchToLocal}>Save in this browser instead</button>}
-            {!userId && configured && <button type="button" disabled={busy} onClick={connectCloud}>{busy ? 'Connecting' : 'Save online'}</button>}
-            <button type="button" disabled={busy || !stats.done} onClick={resetProgress}>Clear my answers</button>
+            {configured && <Link className="button" href="/account">{learner?.email ? 'Your account' : 'Save it online'}</Link>}
+            <ConfirmButton label="Clear my progress" question="Clear all your answers, inbox level and flags?" confirm="Yes, clear them" disabled={busy || !hasProgress(progress)} onConfirm={clearAll} />
           </div>
-          {showChallenge && captchaSiteKey && !userId && <div>
-            <TurnstileWidget siteKey={captchaSiteKey} onSuccess={(token) => { setCaptchaToken(token); setError(''); }} onError={() => { setCaptchaToken(null); setError('The security check did not load or has expired. Try it again.'); }} />
-            <button type="button" disabled={!captchaToken || busy} onClick={connectCloud}>Finish connecting</button>
-          </div>}
           <p className="quiet">These results are practice feedback, not a qualification.</p>
         </section>
       </>}

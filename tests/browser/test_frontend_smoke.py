@@ -1,11 +1,12 @@
 """Browser checks for the Aegis Phish Lab front end."""
+import json
 import os
 
 import pytest
 from playwright.sync_api import Page, expect
 
 BASE_URL = os.getenv("AEGISPHISH_BASE_URL", "http://127.0.0.1:3000")
-PAGES = ["/", "/training", "/training#case-1", "/training#library", "/training#coach", "/curriculum", "/curriculum/cryptography", "/ctf",
+PAGES = ["/", "/inbox", "/account", "/training", "/training#case-1", "/training#library", "/training#coach", "/curriculum", "/curriculum/cryptography", "/ctf",
          "/legal", "/privacy", "/terms", "/security", "/copyright", "/acceptable-use"]
 
 # WCAG AA contrast of every piece of visible text against its own background.
@@ -39,7 +40,8 @@ def no_page_errors(page: Page):
 @pytest.mark.parametrize("path", PAGES)
 @pytest.mark.parametrize("scheme", ["light", "dark"])
 def test_pages_fit_and_are_readable(page: Page, path: str, scheme: str) -> None:
-    page.emulate_media(color_scheme=scheme)
+    # Colours are measured at rest, not halfway through a transition.
+    page.emulate_media(color_scheme=scheme, reduced_motion="reduce")
     for width in (360, 768, 1365):
         page.set_viewport_size({"width": width, "height": 900})
         page.goto(BASE_URL + path)
@@ -112,3 +114,173 @@ def test_home_page_case_and_old_addresses(page: Page) -> None:
     for old in ("/login", "/register", "/dashboard"):
         page.goto(BASE_URL + old)
         expect(page).to_have_url(f"{BASE_URL}/training")
+
+
+def handle_message(page: Page, genuine: bool) -> None:
+    page.get_by_role("button", name="It's genuine" if genuine else "Report it").click()
+    page.get_by_role("button", name="Next message").or_(page.get_by_role("button", name="See your score")).click()
+
+
+def test_an_inbox_round_adapts_and_is_saved(page: Page) -> None:
+    page.goto(f"{BASE_URL}/inbox")
+    page.get_by_role("button", name="Open your first inbox").click()
+    first = page.locator("#message-title").inner_text()
+    for number in range(8):
+        expect(page.get_by_role("heading", level=1)).to_have_text(f"{number} of 8 checked")
+        # Level 1 tricks are a stranger's address or a request for a password.
+        trusted = page.locator(".contacts dd").all_inner_texts()
+        sender = page.locator(".message dd").first.inner_text()
+        genuine = any(sender.endswith(f"@{domain}>") for domain in trusted) and "password" not in page.locator(".message-body").inner_text()
+        handle_message(page, genuine)
+    expect(page.get_by_role("heading", level=1)).to_have_text("8 of 8 right")
+    expect(page.get_by_text("You move up to level 2.")).to_be_visible()
+    page.reload()
+    page.get_by_role("button", name="Start a level 2 inbox").click()
+    subjects = {first}
+    for _ in range(3):
+        subjects.add(page.locator("#message-title").inner_text())
+        handle_message(page, True)
+    assert len(subjects) > 1
+
+
+def test_messages_arrive_over_time(page: Page) -> None:
+    page.clock.install()
+    page.goto(f"{BASE_URL}/inbox")
+    page.get_by_role("button", name="Open your first inbox").click()
+    expect(page.locator(".mail-list li")).to_have_count(2)
+    for count in range(3, 9):
+        page.clock.run_for(2_600)
+        expect(page.locator(".mail-list li")).to_have_count(count)
+    expect(page.get_by_text("All messages are here")).to_be_visible()
+
+
+def test_clearing_progress_asks_first(page: Page) -> None:
+    page.goto(BASE_URL)
+    page.evaluate("localStorage.setItem('enphisim.training.v1.local', '{\"1\":0}')")
+    page.goto(f"{BASE_URL}/training")
+    page.get_by_role("button", name="Clear my progress").click()
+    page.get_by_role("button", name="Cancel").click()
+    expect(page.get_by_role("heading", level=1)).to_have_text("1 of 126 handled safely")
+    page.get_by_role("button", name="Clear my progress").click()
+    page.get_by_role("button", name="Yes, clear them").click()
+    expect(page.get_by_role("heading", level=1)).to_have_text("126 cases to investigate")
+
+
+class FakeSupabase:
+    """Just enough of the Supabase API to test the browser side of accounts."""
+
+    def __init__(self) -> None:
+        self.answers: dict[int, int] = {}
+        self.state: dict | None = None
+        self.refreshes = 0
+        self.deleted = False
+        self.expired = False
+
+    def __call__(self, route) -> None:
+        request = route.request
+        path = request.url.split("supabase.co", 1)[1]
+        cors = {"access-control-allow-origin": "*", "access-control-allow-headers": "*", "access-control-allow-methods": "*"}
+        reply = lambda status, body=None: route.fulfill(status=status, headers=cors, body="" if body is None else json.dumps(body), content_type="application/json")
+        if request.method == "OPTIONS":
+            return reply(204)
+        body = request.post_data_json if request.post_data else None
+        if path.startswith("/auth/v1/otp"):
+            return reply(200, {})
+        if path.startswith("/auth/v1/verify"):
+            return reply(200, self.session()) if body["token"] == "123456" else reply(403, {})
+        if path.startswith("/auth/v1/token"):
+            self.refreshes += 1
+            return reply(400, {}) if self.expired else reply(200, self.session())
+        if not request.headers.get("authorization", "").startswith("Bearer good"):
+            return reply(401, {})
+        if path.startswith("/auth/v1/user"):
+            return reply(200, {"id": "u1", "email": "divya@example.com"})
+        if path.startswith("/auth/v1/logout"):
+            return reply(204)
+        if "aegis_delete_account" in path:
+            self.deleted = True
+            return reply(204)
+        if "aegis_training_progress" in path:
+            if request.method == "GET":
+                return reply(200, [{"lesson_id": k, "answer_index": v} for k, v in self.answers.items()])
+            if request.method == "DELETE":
+                self.answers = {}
+            else:
+                self.answers.update({row["lesson_id"]: row["answer_index"] for row in body})
+            return reply(201)
+        if request.method == "GET":
+            return reply(200, [self.state] if self.state else [])
+        self.state = None if request.method == "DELETE" else body
+        return reply(201)
+
+    @staticmethod
+    def session() -> dict:
+        return {"access_token": "good", "refresh_token": "r", "expires_in": 3600}
+
+
+accounts_on = pytest.mark.skipif(os.getenv("AEGISPHISH_ACCOUNTS") != "1", reason="the site was built without Supabase settings")
+
+
+def sign_in(page: Page) -> None:
+    page.goto(f"{BASE_URL}/account")
+    page.get_by_label("Email address").fill("divya@example.com")
+    page.get_by_role("button", name="Email me a code").click()
+    page.get_by_label("Code from the email").fill("123456")
+    page.get_by_role("button", name="Sign in").click()
+    expect(page.get_by_text("Signed in as divya@example.com")).to_be_visible()
+
+
+@accounts_on
+def test_progress_follows_the_account(page: Page, browser) -> None:
+    server = FakeSupabase()
+    server.answers = {2: 1}
+    page.route("**/*.supabase.co/**", server)
+    page.goto(BASE_URL)
+    page.evaluate("localStorage.setItem('enphisim.training.v1.local', '{\"1\":0,\"2\":0}')")
+    page.goto(f"{BASE_URL}/account")
+    page.get_by_label("Email address").fill("divya@example.com")
+    page.get_by_role("button", name="Email me a code").click()
+    page.get_by_label("Code from the email").fill("000000")
+    page.get_by_role("button", name="Sign in").click()
+    expect(page.get_by_text("That code is wrong or has expired.")).to_be_visible()
+    page.get_by_label("Code from the email").fill("123 456")
+    page.get_by_role("button", name="Sign in").click()
+    expect(page.get_by_text("Signed in as divya@example.com")).to_be_visible()
+    assert server.answers == {1: 0, 2: 1}, "the account's own answer wins, and the new one is added"
+    assert page.evaluate("localStorage.getItem('enphisim.training.v1.local')") == "{}"
+
+    other = browser.new_page()
+    other.route("**/*.supabase.co/**", server)
+    sign_in(other)
+    other.get_by_role("link", name="See your progress").click()
+    expect(other.get_by_role("heading", level=1)).to_have_text("2 of 126 handled safely")
+    other.reload()
+    expect(other.get_by_role("heading", level=1)).to_have_text("2 of 126 handled safely")
+    other.close()
+
+    page.get_by_role("button", name="Sign out").click()
+    page.goto(f"{BASE_URL}/training")
+    expect(page.get_by_role("heading", level=1)).to_have_text("126 cases to investigate")
+
+
+@accounts_on
+def test_expired_and_deleted_accounts(page: Page) -> None:
+    server = FakeSupabase()
+    page.route("**/*.supabase.co/**", server)
+    sign_in(page)
+    expire = "() => { const k = 'enphisim.training.v1.auth'; const s = JSON.parse(localStorage.getItem(k)); s.expires_at = 0; localStorage.setItem(k, JSON.stringify(s)); }"
+    page.evaluate(expire)
+    page.goto(f"{BASE_URL}/account")
+    expect(page.get_by_text("Signed in as")).to_be_visible()
+    assert server.refreshes == 1
+    page.get_by_role("button", name="Delete my account").click()
+    page.get_by_role("button", name="Yes, delete it").click()
+    expect(page.get_by_role("heading", name="Save your progress online")).to_be_visible()
+    assert server.deleted
+
+    sign_in(page)
+    page.evaluate(expire)
+    server.expired = True
+    page.goto(f"{BASE_URL}/account")
+    expect(page.get_by_text("You have been signed out.")).to_be_visible()
+    expect(page.get_by_label("Email address")).to_be_visible()

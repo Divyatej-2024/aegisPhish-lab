@@ -3,6 +3,8 @@
 import { COURSE_VERSION } from '@/training/lessons';
 import { sanitizeAnswers } from '@/training/store';
 import { readInboxState, type InboxState } from '@/inbox/generator';
+import { isLesson } from '@/curriculum/catalog';
+import { isStory } from '@/simulations/stories';
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim() ?? '';
 const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY?.trim() ?? '';
@@ -20,7 +22,7 @@ const validUrl = () => {
 export const configured = validUrl() && key.startsWith('sb_publishable_');
 
 export type Answers = Record<number, number>;
-export type Progress = { answers: Answers; inbox: InboxState; ctf: string[] };
+export type Progress = { answers: Answers; inbox: InboxState; ctf: string[]; lessons: string[]; stories: string[] };
 export type Learner = { id: string; email: string | null };
 type Session = { access_token: string; refresh_token: string; expires_at: number };
 
@@ -99,12 +101,16 @@ export const loadLearner = async (): Promise<{ learner: Learner; progress: Progr
     authed(`/rest/v1/aegis_learner_state?select=inbox,ctf_solved&${mine}`).then((r) => r.json()),
   ]);
   const state = states[0];
+  // Flags, lessons and simulations share one list of finished ids, so they need no new columns.
+  const solved: unknown[] = Array.isArray(state?.ctf_solved) ? state.ctf_solved : [];
   return {
     learner: { id: user.id, email: user.email || null },
     progress: {
       answers: sanitizeAnswers(Object.fromEntries(rows.map((row: { lesson_id: number; answer_index: number }) => [row.lesson_id, row.answer_index]))) as Answers,
       inbox: readInboxState(state?.inbox),
-      ctf: Array.isArray(state?.ctf_solved) ? state.ctf_solved : [],
+      ctf: solved.filter((id): id is string => typeof id === 'string' && !isLesson(id) && !isStory(id)),
+      lessons: solved.filter(isLesson),
+      stories: solved.filter(isStory),
     },
     hasState: Boolean(state),
   };
@@ -115,8 +121,8 @@ export const saveAnswers = (id: string, answers: Answers) => {
   const rows = Object.entries(answers).map(([lesson, answer]) => ({ user_id: id, course_version: COURSE_VERSION, lesson_id: Number(lesson), answer_index: answer }));
   return rows.length ? authed('/rest/v1/aegis_training_progress?on_conflict=user_id,course_version,lesson_id', 'POST', rows, merge) : Promise.resolve();
 };
-export const saveState = (id: string, { inbox, ctf }: Pick<Progress, 'inbox' | 'ctf'>) =>
-  authed('/rest/v1/aegis_learner_state?on_conflict=user_id', 'POST', { user_id: id, inbox, ctf_solved: ctf, updated_at: new Date().toISOString() }, merge);
+export const saveState = (id: string, { inbox, ctf, lessons, stories }: Omit<Progress, 'answers'>) =>
+  authed('/rest/v1/aegis_learner_state?on_conflict=user_id', 'POST', { user_id: id, inbox, ctf_solved: [...ctf, ...lessons, ...stories], updated_at: new Date().toISOString() }, merge);
 
 export const clearProgress = async (id: string) => {
   const mine = `user_id=eq.${encodeURIComponent(id)}`;

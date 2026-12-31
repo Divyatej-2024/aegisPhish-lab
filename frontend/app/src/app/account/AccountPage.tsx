@@ -35,14 +35,14 @@ export default function AccountPage() {
     return (
       <main className="page narrow">
         <h1>Your account</h1>
-        <p className="lead">Signed in as {learner.email}. Your cases, inbox level and CTF flags are saved online, so you can carry on from any device.</p>
+        <p className="lead">Signed in as {learner.email}. Your cases, simulations, lessons, inbox level and CTF flags are saved online, so you can carry on from any device.</p>
         <div className="actions">
-          <Link className="button primary" href="/training">See your progress</Link>
+          <Link className="button primary" href="/progress">See your progress</Link>
           <button type="button" disabled={busy} onClick={() => run(signOut)}>Sign out</button>
         </div>
         <h2>Delete your data</h2>
         <div className="actions">
-          <ConfirmButton label="Clear my progress" question="Clear all your answers, inbox level and flags?" confirm="Yes, clear them" disabled={busy} onConfirm={() => run(async () => { if (!(await clear())) throw new Error('Your progress could not be cleared. Try again.'); }, 'Your progress was cleared.')} />
+          <ConfirmButton label="Clear my progress" question="Clear all your answers, simulations, lessons, inbox level and flags?" confirm="Yes, clear them" disabled={busy} onConfirm={() => run(async () => { if (!(await clear())) throw new Error('Your progress could not be cleared. Try again.'); }, 'Your progress was cleared.')} />
           <ConfirmButton label="Delete my account" question="Delete your account and everything in it? This cannot be undone." confirm="Yes, delete it" disabled={busy} onConfirm={() => run(deleteAccount, 'Your account was deleted.')} />
         </div>
         <p role="status">{message}</p>

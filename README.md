@@ -23,7 +23,8 @@ aegis-phish-lab/
 
 ### Frontend
 - Next.js 15 with App Router, React 19 and TypeScript
-- One stylesheet, `frontend/app/src/styles/aegis.css`, in the same design as PipeSentinel
+- One stylesheet, `frontend/app/src/styles/aegis.css`, with the PipeSentinel palette
+- Three.js for the 3D home page. It loads on that page only
 - Progress is saved in the browser. If Supabase is set up, learners can sign in with an emailed code and carry on from any device
 
 ### Backend
@@ -53,9 +54,11 @@ aegis-phish-lab/
 - Work through 126 made-up cases: inspect a report, compare it with a trusted record, decide, then review the result
 - See every case by topic, and retry the ones that went wrong
 - Write up a decision and copy it as a case report
-- Answer 18 short CTF questions and take a seven-part cryptography course
-
-The curriculum page lists study outlines, not full lessons.
+- Face eight simulated attacks, three steps each, where every choice has a consequence
+- Take 97 short lessons across 16 areas, including 20 kinds of phishing. Each has a question, and 90 come with made-up evidence to read
+- Solve 24 CTF challenges, six of them with evidence to decode on the page
+- Paste a suspicious message into the checker and see its warning signs explained, without it leaving the browser
+- See progress in every part, on one page and as towers in the 3D home page
 
 ## Backend features (development scaffolding)
 

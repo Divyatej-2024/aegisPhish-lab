@@ -5,6 +5,31 @@ All notable changes to Aegis Phish Lab will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.0.0] - 2026-12-31
+
+Brings back the parts of the first version that 2.0 left out, now running entirely in the browser, and gives the whole site a 3D design.
+
+### Added
+- Simulations: eight attacks told in three steps, from the original simulations and labs. Each choice has a consequence.
+- Checker: paste a message to see its warning signs explained. It replaces the old server analyser, and nothing leaves the browser.
+- Six CTF challenges with evidence to decode, and a decoder on the page.
+- The 20 kinds of phishing from the original menu, as short lessons.
+- A progress page covering every part of the lab, with a summary to copy.
+- A 3D deck on the home page. Towers light up with progress, and messages reach the shield or break on it. It can be paused, stays still for people who prefer less motion, and falls back to plain links without WebGL.
+- Seventy new lessons. With the cryptography course, the 15 original curriculum areas now have real lessons from foundation to expert, each with a question that marks itself.
+- Made-up evidence to read in every new lesson, such as logs, access lists and firewall rules.
+- Finished lessons are saved in the browser, or in the account when signed in. This includes the cryptography course, which did not save before.
+
+### Changed
+- Panels, buttons and the case board have visible depth. Headings use Oxanium.
+- The curriculum page shows progress for each area and searches the lesson text.
+
+### Removed
+- The 75 study outlines, which repeated the same wording for every area.
+
+### Database
+- Nothing to run. Finished lessons and simulations are kept in the same list as CTF flags.
+
 ## [2.1.0] - 2026-12-24
 
 ### Added

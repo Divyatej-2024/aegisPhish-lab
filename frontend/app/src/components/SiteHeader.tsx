@@ -7,9 +7,12 @@ import { useLearner } from '@/account/LearnerProvider';
 
 const LINKS = [
   { href: '/inbox', label: 'Inbox' },
+  { href: '/simulations', label: 'Simulations' },
   { href: '/training', label: 'Cases' },
   { href: '/curriculum', label: 'Curriculum' },
   { href: '/ctf', label: 'CTF' },
+  { href: '/checker', label: 'Checker' },
+  { href: '/progress', label: 'Progress' },
 ] as const;
 
 export function SiteHeader() {

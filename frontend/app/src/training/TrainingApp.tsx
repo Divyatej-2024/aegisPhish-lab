@@ -67,7 +67,7 @@ export default function TrainingApp() {
     setBusy(false);
   }
 
-  const tabs = [['progress', 'Progress'], ['library', 'Library'], ['coach', 'Coach']] as const;
+  const tabs = [['progress', 'Board'], ['library', 'Library'], ['coach', 'Coach']] as const;
   return (
     <main className="page">
       <nav className="tabs" aria-label="Practice">
@@ -106,7 +106,7 @@ export default function TrainingApp() {
           <p>{learner ? `Online${learner.email ? `, in the account for ${learner.email}` : ', but only this browser can open it. Sign in with your email to use it elsewhere'}.` : 'In this browser only. Clearing your browsing data deletes it.'}</p>
           <div className="actions">
             {configured && <Link className="button" href="/account">{learner?.email ? 'Your account' : 'Save it online'}</Link>}
-            <ConfirmButton label="Clear my progress" question="Clear all your answers, inbox level and flags?" confirm="Yes, clear them" disabled={busy || !hasProgress(progress)} onConfirm={clearAll} />
+            <ConfirmButton label="Clear my progress" question="Clear all your answers, simulations, lessons, inbox level and flags?" confirm="Yes, clear them" disabled={busy || !hasProgress(progress)} onConfirm={clearAll} />
           </div>
           <p className="quiet">These results are practice feedback, not a qualification.</p>
         </section>

@@ -77,7 +77,7 @@ export function LearnerProvider({ children }: { children: ReactNode }) {
             const changed = Object.fromEntries(Object.entries(change.answers).filter(([id, answer]) => before.answers[Number(id)] !== answer));
             await cloud.saveAnswers(learner.id, changed);
           }
-          if (change.inbox || change.ctf) await cloud.saveState(learner.id, next);
+          if (change.inbox || change.ctf || change.lessons || change.stories) await cloud.saveState(learner.id, next);
         } else saveDevice(next);
         show({ ...current.current, ...change });
         setError('');

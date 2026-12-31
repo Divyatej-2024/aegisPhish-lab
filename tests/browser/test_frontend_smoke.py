@@ -6,7 +6,8 @@ import pytest
 from playwright.sync_api import Page, expect
 
 BASE_URL = os.getenv("AEGISPHISH_BASE_URL", "http://127.0.0.1:3000")
-PAGES = ["/", "/inbox", "/account", "/training", "/training#case-1", "/training#library", "/training#coach", "/curriculum", "/curriculum/cryptography", "/ctf",
+PAGES = ["/", "/inbox", "/account", "/training", "/training#case-1", "/training#library", "/training#coach", "/curriculum", "/curriculum/cryptography", "/curriculum/networking", "/curriculum/operations", "/curriculum/architecture", "/curriculum/phishing",
+         "/simulations", "/simulations#lab-helpdesk", "/checker", "/progress", "/ctf",
          "/legal", "/privacy", "/terms", "/security", "/copyright", "/acceptable-use"]
 
 # WCAG AA contrast of every piece of visible text against its own background.
@@ -63,7 +64,7 @@ def test_a_risky_choice_can_be_put_right(page: Page) -> None:
     solve_until_decision(page)
     page.get_by_role("button", name="Reply with your password.").click()
     expect(page.get_by_role("heading", name="Risky choice")).to_be_focused()
-    page.get_by_role("link", name="Progress").click()
+    page.get_by_role("link", name="Board").click()
     expect(page.get_by_role("heading", level=1)).to_have_text("1 done, 1 needs another look")
     page.reload()
     page.get_by_role("button", name="Retry credential requests").click()
@@ -73,7 +74,7 @@ def test_a_risky_choice_can_be_put_right(page: Page) -> None:
     page.get_by_role("button", name="Next case").click()
     expect(page).to_have_url(f"{BASE_URL}/training#case-2")
     page.go_back()
-    page.get_by_role("link", name="Progress").click()
+    page.get_by_role("link", name="Board").click()
     expect(page.get_by_role("heading", level=1)).to_have_text("1 of 126 handled safely")
 
 
@@ -94,7 +95,7 @@ def test_copy_a_case_report(page: Page, context) -> None:
 
 def test_ctf_does_not_give_the_answer_away(page: Page) -> None:
     page.goto(f"{BASE_URL}/ctf")
-    card = page.locator(".questions > li").first
+    card = page.locator(".questions > li", has_text="Encoding is not encryption")
     card.get_by_label("Your answer").fill("encryption")
     card.get_by_role("button", name="Check answer").click()
     expect(card.get_by_text("Not quite.")).to_be_visible()
@@ -104,6 +105,83 @@ def test_ctf_does_not_give_the_answer_away(page: Page) -> None:
     expect(card.get_by_text("Correct.")).to_be_visible()
     page.reload()
     expect(page.get_by_role("heading", level=1)).to_contain_text("1 of")
+
+
+def test_a_lesson_is_marked_and_saved(page: Page) -> None:
+    page.goto(f"{BASE_URL}/curriculum")
+    expect(page.get_by_role("heading", level=1)).to_have_text("0 of 97 lessons finished")
+    page.get_by_label("Search lessons").fill("shadowing")
+    expect(page.get_by_text("1 of 97 lessons")).to_be_visible()
+    page.get_by_role("link", name="Reviewing firewall rules").click()
+    lesson = page.locator("#infrastructure-3")
+    lesson.get_by_label("Your answer").fill("1")
+    lesson.get_by_role("button", name="Check answer").click()
+    expect(lesson.get_by_text("Not quite.")).to_be_visible()
+    lesson.get_by_label("Your answer").fill("Rule 2")
+    lesson.get_by_role("button", name="Check answer").click()
+    expect(lesson.get_by_text("Correct.")).to_be_visible()
+    page.goto(f"{BASE_URL}/curriculum")
+    expect(page.get_by_role("heading", level=1)).to_have_text("1 of 97 lessons finished")
+    page.get_by_role("button", name="Clear my lessons").click()
+    page.get_by_role("button", name="Yes, clear them").click()
+    expect(page.get_by_role("heading", level=1)).to_have_text("0 of 97 lessons finished")
+
+
+def test_a_simulation_has_consequences_and_can_be_retried(page: Page) -> None:
+    page.goto(f"{BASE_URL}/simulations")
+    page.get_by_role("link", name="Approve sign-in?").click()
+    page.get_by_role("button", name="Approve one, so the buzzing stops").click()
+    expect(page.get_by_role("heading", name="Harm done")).to_be_focused()
+    safe = ["Deny them, and report it now", "Hang up, and call IT on the usual number", "New unique password, sign out everywhere, and use a passkey or number matching"]
+    page.get_by_role("button", name="What happens next").click()
+    page.get_by_role("button", name=safe[1]).click()
+    page.get_by_role("button", name="What happens next").click()
+    page.get_by_role("button", name=safe[2]).click()
+    page.get_by_role("button", name="See how it ended").click()
+    expect(page.get_by_role("heading", level=1)).to_have_text("2 of 3 steps handled safely")
+    page.get_by_role("button", name="Try it again").click()
+    for choice in safe:
+        page.get_by_role("button", name=choice).click()
+        page.get_by_role("button", name="What happens next").or_(page.get_by_role("button", name="See how it ended")).click()
+    expect(page.get_by_role("heading", level=1)).to_have_text("Attack stopped")
+    page.goto(f"{BASE_URL}/progress")
+    expect(page.locator(".totals li", has_text="Attacks stopped")).to_contain_text("1 of 8")
+
+
+def test_the_checker_keeps_the_message_in_the_browser(page: Page) -> None:
+    page.goto(f"{BASE_URL}/checker", wait_until="networkidle")
+    sent: list[str] = []
+    page.on("request", lambda request: "/_next/static/" in request.url or sent.append(request.url))
+    page.get_by_label("Message").fill("From: a@b.example\n\n<img src=x onerror=alert(1)> Please buy gift cards: https://b.example.evil.example/x")
+    page.get_by_role("button", name="Check it").click()
+    expect(page.get_by_role("heading", name="2 strong warning signs")).to_be_visible()
+    expect(page.locator(".results img, .results a")).to_have_count(0)
+    page.wait_for_timeout(500)
+    assert sent == []
+
+
+def test_evidence_can_be_decoded_on_the_page(page: Page) -> None:
+    page.goto(f"{BASE_URL}/ctf")
+    card = page.locator(".questions > li", has_text="Base64 drop")
+    page.get_by_label("Text to decode").fill(card.locator(".artifact").inner_text())
+    flag = page.locator(".decoder output")
+    expect(flag).to_have_text("CTF{base64_mastery}")
+    card.get_by_label("Your answer").fill(flag.inner_text())
+    card.get_by_role("button", name="Check answer").click()
+    expect(card.get_by_text("Correct.")).to_be_visible()
+
+
+def test_the_deck_works_with_and_without_webgl(page: Page) -> None:
+    page.goto(BASE_URL)
+    page.locator(".deck-labels").get_by_role("link", name="Simulations").focus()
+    page.keyboard.press("Enter")
+    expect(page).to_have_url(f"{BASE_URL}/simulations")
+    page.add_init_script("HTMLCanvasElement.prototype.getContext = () => null")
+    page.goto(BASE_URL)
+    page.wait_for_timeout(1500)
+    expect(page.locator(".deck.live")).to_have_count(0)
+    page.locator(".deck-labels").get_by_role("link", name="CTF").click()
+    expect(page).to_have_url(f"{BASE_URL}/ctf")
 
 
 def test_home_page_case_and_old_addresses(page: Page) -> None:
@@ -253,11 +331,26 @@ def test_progress_follows_the_account(page: Page, browser) -> None:
     other.route("**/*.supabase.co/**", server)
     sign_in(other)
     other.get_by_role("link", name="See your progress").click()
-    expect(other.get_by_role("heading", level=1)).to_have_text("2 of 126 handled safely")
+    cases = other.locator(".totals li", has_text="Cases handled safely")
+    expect(cases).to_contain_text("2 of 126")
     other.reload()
-    expect(other.get_by_role("heading", level=1)).to_have_text("2 of 126 handled safely")
+    expect(cases).to_contain_text("2 of 126")
     other.close()
 
+    page.goto(f"{BASE_URL}/ctf")
+    card = page.locator(".questions > li", has_text="Encoding is not encryption")
+    card.get_by_label("Your answer").fill("encoding")
+    card.get_by_role("button", name="Check answer").click()
+    expect(page.get_by_role("heading", level=1)).to_contain_text("1 of")
+    page.goto(f"{BASE_URL}/curriculum/fundamentals")
+    lesson = page.locator("#fundamentals-1")
+    lesson.get_by_label("Your answer").fill("c")
+    lesson.get_by_role("button", name="Check answer").click()
+    expect(page.get_by_text("1 of 5 lessons finished")).to_be_visible()
+    page.reload()
+    expect(page.get_by_text("1 of 5 lessons finished")).to_be_visible()
+    assert server.state["ctf_solved"] == ["CRYPTO-01", "fundamentals-1"]
+    page.goto(f"{BASE_URL}/account")
     page.get_by_role("button", name="Sign out").click()
     page.goto(f"{BASE_URL}/training")
     expect(page.get_by_role("heading", level=1)).to_have_text("126 cases to investigate")

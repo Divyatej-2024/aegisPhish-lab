@@ -1,0 +1,25 @@
+name: Chromium local fixture tests
+
+on:
+  pull_request:
+    branches: [master, production]
+  push:
+    branches: [master, production]
+
+jobs:
+  chromium-fixture:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend/app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install Playwright test runner
+        run: npm install --no-save --package-lock=false @playwright/test@1.56.1
+      - name: Install Chromium with OS dependencies
+        run: npx playwright install --with-deps chromium
+      - name: Run local-only browser security tests
+        run: npx playwright test --config=playwright.config.mjs
